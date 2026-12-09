@@ -52,6 +52,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .account{display:grid;gap:6px;width:100%;padding-top:10px;border-top:1px solid var(--line)}
 .account .email{font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .account .logout{justify-self:start}
+.storage-note.bad{background:color-mix(in srgb,var(--bad) 12%,var(--card));color:var(--bad);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mt-sm{margin-top:12px}
 .storage-note{margin:0 0 18px;padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--blue-ink);font-size:14px;font-weight:600}
 main{padding:clamp(20px,3.5vw,40px);max-width:1240px;width:100%}
 
@@ -95,7 +97,7 @@ input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px so
 .badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--blue-ink);font-size:13px;font-weight:700;white-space:nowrap}
 .badge.plain{background:none;border:1px solid var(--line);color:var(--muted)}
 .dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
-.dot.ok{background:var(--good)}.dot.warn{background:var(--warn)}
+.dot.ok{background:var(--good)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}
 .empty{padding:20px;text-align:center;color:var(--muted);margin:0}
 .bullets{list-style:disc;margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
 
@@ -137,7 +139,7 @@ input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px so
   .app{grid-template-columns:minmax(0,1fr)}
   .side{position:static;height:auto;flex-direction:row;align-items:center;padding:12px 16px;border-right:0;border-bottom:1px solid var(--line)}
   .brand{padding:0}
-  .side-nav,.side-foot .status,.side-foot>.btn,.side-foot>.badge,.account .email{display:none}
+  .side-nav,.side-foot .status,.account .email{display:none}
   .account{border:0;padding:0}
   .side-foot{display:flex;align-items:center;gap:8px}
   .side-foot{margin:0 0 0 auto;padding:0}

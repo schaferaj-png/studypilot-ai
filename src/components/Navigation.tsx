@@ -1,21 +1,21 @@
 // Navigation.tsx — the sidebar (computers) and the bottom tab bar (phones).
 // NavLink is a link from React Router that knows when its page is open.
-import { useState } from 'react';
 import { Link, NavLink } from 'react-router';
-import type { SaveStatus } from '../lib/storage';
+import type { SaveStatus } from '../lib/useStudyData';
 import { PAGES } from '../lib/pages';
 import { Icon, Logo } from './Icon';
 
 const STATUS_TEXT: Record<SaveStatus, string> = {
-  saved: 'Saved in this browser',
-  unavailable: 'Saving is blocked in this browser',
-  error: 'Storage is full, could not save',
+  loading: 'Loading…',
+  saving: 'Saving…',
+  saved: 'Saved to your account',
+  error: 'Not saved yet',
+  'load-error': 'Could not load',
 };
 
-export function Sidebar({ status, isSample, onReset, email, onSignOut }: {
-  status: SaveStatus; isSample: boolean; onReset: () => void; email: string; onSignOut: () => void;
+export function Sidebar({ status, onRetry, email, onSignOut }: {
+  status: SaveStatus; onRetry: () => void; email: string; onSignOut: () => void;
 }) {
-  const [confirming, setConfirming] = useState(false);
   return (
     <aside className="side">
       <Link to="/" className="brand"><Logo /><span>StudyPilot <b>AI</b></span></Link>
@@ -27,14 +27,11 @@ export function Sidebar({ status, isSample, onReset, email, onSignOut }: {
         ))}
       </nav>
       <div className="side-foot">
-        <span className="status"><span className={`dot ${status === 'saved' ? 'ok' : 'warn'}`} />{STATUS_TEXT[status]}</span>
-        {isSample && <span className="badge plain">Sample data</span>}
-        <button className="btn sm" onClick={() => {
-          if (!confirming) return setConfirming(true);
-          onReset(); setConfirming(false);
-        }} onBlur={() => setConfirming(false)}>
-          {confirming ? 'Click again to confirm' : 'Reset to sample data'}
-        </button>
+        <span className="status" role="status">
+          <span className={`dot ${status === 'saved' ? 'ok' : status === 'error' ? 'bad' : 'warn'}`} />
+          {STATUS_TEXT[status]}
+          {status === 'error' && <button className="btn sm ghost" onClick={onRetry}>Retry</button>}
+        </span>
         <div className="account">
           <span className="email" title={email}>{email}</span>
           <button className="btn sm logout" onClick={onSignOut}>Log out</button>

@@ -3,7 +3,7 @@ import type { AppData, Assignment, PlanTask, Subject } from '../../types';
 import { addDays, formatDate, formatMinutes, relativeDay, today } from '../../lib/dates';
 import { Empty, SubjectDot } from '../ui';
 
-const findSubject = (subjects: Subject[], id: string) => subjects.find((s) => s.id === id);
+const findSubject = (subjects: Subject[], id: string | null) => subjects.find((s) => s.id === id);
 
 /** Today's study blocks, plus unfinished ones from earlier days. */
 export function TodaySchedule({ data, onToggle }: { data: AppData; onToggle: (t: PlanTask) => void }) {

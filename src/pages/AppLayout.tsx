@@ -10,11 +10,13 @@ import { useToast } from '../components/Toast';
 import { Dashboard } from './Dashboard';
 import { ComingSoon } from './ComingSoon';
 import { NotFound } from './NotFound';
+import { Welcome } from '../components/Welcome';
 
 export function AppLayout() {
   const { user, signOut } = useAuth();
   // RequireAuth makes sure we only get here when logged in, so user is always set.
   const store = useStudyData(user!.id);
+  const empty = store.status !== 'loading' && store.status !== 'load-error' && store.data.subjects.length === 0;
   const toast = useToast();
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -25,19 +27,27 @@ export function AppLayout() {
 
   return (
     <div className="app">
-      <Sidebar status={store.status} isSample={store.data.isSample}
-        onReset={() => { store.resetToSample(); toast.notify('Sample data restored'); }}
+      <Sidebar status={store.status} onRetry={store.retry}
         email={user!.email ?? ''} onSignOut={async () => { await signOut(); navigate('/'); }} />
       <main>
-        <p className="storage-note">For now your data is saved in this browser only. Saving to your account comes in the next update.</p>
-        <Routes>
+        {store.status === 'loading' && <p className="empty">Loading your study data…</p>}
+        {store.status === 'load-error' && (
+          <div className="card mb">
+            <h2>We couldn't load your data</h2>
+            <p className="muted">Check your internet connection and try again.</p>
+            <button className="btn primary" onClick={store.reload}>Try again</button>
+          </div>
+        )}
+        {store.status === 'error' && <p className="storage-note bad">Some changes aren't saved yet. <button className="btn sm" onClick={store.retry}>Retry now</button></p>}
+        {empty && <Welcome store={store} userId={user!.id} notify={toast.notify} />}
+        {(store.status !== 'loading' && store.status !== 'load-error') && <Routes>
           <Route index element={<Dashboard store={store} notify={toast.notify} go={go} />} />
           <Route path="subjects" element={<ComingSoon page="subjects" store={store} />} />
           <Route path="flashcards" element={<ComingSoon page="flashcards" store={store} />} />
           <Route path="quizzes" element={<ComingSoon page="quizzes" store={store} />} />
           <Route path="planner" element={<ComingSoon page="planner" store={store} />} />
           <Route path="*" element={<NotFound inApp />} />
-        </Routes>
+        </Routes>}
       </main>
       <TabBar />
       {toast.view}

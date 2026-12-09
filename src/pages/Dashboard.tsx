@@ -24,7 +24,7 @@ export function Dashboard({ store, notify, go }: { store: StudyStore; notify: To
     <>
       <PageHeader
         title={`${greeting()}! Here's your study week.`}
-        subtitle={data.isSample ? 'You are looking at sample data. Change anything and it becomes your own.' : 'Your activity over the last 7 days.'}
+        subtitle="Your activity over the last 7 days."
         action={<button className="btn primary" onClick={() => setLogging(!logging)}>{logging ? 'Close' : '+ Log study time'}</button>}
       />
 

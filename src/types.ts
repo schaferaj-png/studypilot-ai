@@ -22,7 +22,7 @@ export interface Assignment {
 
 export interface StudySession {
   id: Id;
-  subjectId: Id;
+  subjectId: Id | null; // null if the subject was deleted (the time still counts)
   date: DateString;
   minutes: number;
 }
@@ -43,8 +43,8 @@ export interface Deck {
 
 export interface QuizResult {
   id: Id;
-  subjectId: Id;
-  deckId: Id;
+  subjectId: Id | null;
+  deckId: Id | null;
   date: DateString;
   score: number;
   total: number;
@@ -60,10 +60,8 @@ export interface PlanTask {
   done: boolean;
 }
 
-/** Everything the app saves, in one object. */
+/** Everything the app knows about one student, in one object. */
 export interface AppData {
-  version: 1;
-  isSample: boolean;
   subjects: Subject[];
   assignments: Assignment[];
   sessions: StudySession[];

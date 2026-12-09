@@ -7,13 +7,16 @@ Built with React, TypeScript, Vite and Tailwind CSS. Deployed on Vercel.
 - [x] Stage 1: dashboard and navigation, sample data
 - [x] Stage A: standalone website: real page addresses, Tailwind, landing page, Vercel settings
 - [x] Stage B: student sign-up, login, logout and password reset (Supabase)
-- [ ] Stage C: each student's data saved privately in Supabase
+- [x] Stage C: each student's data saved privately in Supabase
 - [ ] Stage D: subjects and assignments (create, edit, delete)
 - [ ] Stage E: flashcard decks and study mode
 - [ ] Stage F: quizzes and scores
 - [ ] Stage G: study planner
 
-Right now study data is still saved in the browser with localStorage (separately for each account). Stage C moves it to Supabase.
+Study data is saved in Supabase. Row Level Security makes sure each student can only read and change their own rows.
+
+## Database setup
+Run `supabase/001_study_data.sql` once in Supabase → SQL Editor. It creates the tables and the privacy rules, and is safe to run again.
 
 ## Settings (Supabase keys)
 The app reads two settings. They are safe to use in a browser, but they are kept
@@ -50,7 +53,8 @@ In Supabase, under Authentication → URL Configuration, set **Site URL** to you
 - `src/components/`: navigation, cards, dashboard pieces
 - `src/lib/auth.tsx`, `src/lib/supabase.ts`: accounts and the Supabase connection
 - `src/components/RequireAuth.tsx`: sends logged-out visitors to the login page
-- `src/lib/`: saving (`storage.ts`), the data hook (`useStudyData.ts`), page list (`pages.ts`), date helpers
+- `src/lib/db.ts`: reads and writes the database tables
+- `src/lib/`: old browser data import (`storage.ts`), the data hook (`useStudyData.ts`), page list (`pages.ts`), date helpers
 - `src/data/sampleData.ts`: example courses, assignments, cards and schedule
 - `src/types.ts`: the shape of all data
 - `src/styles.css`: Tailwind plus the original app design

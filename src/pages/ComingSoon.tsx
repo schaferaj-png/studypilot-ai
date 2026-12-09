@@ -19,7 +19,7 @@ const PLANS: Record<Exclude<PageId, 'dashboard'>, { title: string; stage: number
 export function ComingSoon({ page, store }: { page: Exclude<PageId, 'dashboard'>; store: StudyStore }) {
   const plan = PLANS[page];
   const { data } = store;
-  const subject = (id: string) => data.subjects.find((s) => s.id === id);
+  const subject = (id: string | null) => data.subjects.find((s) => s.id === id);
   const t = today();
 
   return (

@@ -1,28 +1,64 @@
-// useStudyData.ts — the one place that holds and changes your data.
-// Every screen gets the data from here, and every change is saved
-// to localStorage automatically.
-import { useEffect, useState } from 'react';
+// useStudyData.ts — the one place that holds and changes a student's data.
+//
+// How saving works:
+//   1. When you log in, everything is loaded from Supabase.
+//   2. When you change something, the screen updates instantly.
+//   3. In the background, only the changes are sent to Supabase.
+//      If that fails (for example, no internet), the status says so and
+//      the next change (or the Retry button) sends everything still unsaved.
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { AppData } from '../types';
-import { createSampleData } from '../data/sampleData';
-import { loadData, saveData, type SaveStatus } from './storage';
+import { supabase } from './supabase';
+import { emptyData, loadAll, saveChanges } from './db';
+
+export type SaveStatus = 'loading' | 'saved' | 'saving' | 'error' | 'load-error';
 
 export function useStudyData(userId: string) {
-  // Load saved data once; if there is none yet, start with the sample data.
-  const [data, setData] = useState<AppData>(() => loadData(userId) ?? createSampleData());
-  const [status, setStatus] = useState<SaveStatus>('saved');
+  const [data, setData] = useState<AppData>(emptyData);
+  const [status, setStatus] = useState<SaveStatus>('loading');
+  const synced = useRef<AppData>(emptyData());       // what the database has
+  const latest = useRef<AppData>(emptyData());       // what the screen shows
+  const queue = useRef<Promise<void>>(Promise.resolve());
 
-  // Whenever the data changes, save it.
-  useEffect(() => {
-    setStatus(saveData(userId, data));
-  }, [userId, data]);
+  const load = useCallback(async () => {
+    if (!supabase) return;
+    setStatus('loading');
+    try {
+      const d = await loadAll(supabase);
+      synced.current = d; latest.current = d;
+      setData(d); setStatus('saved');
+    } catch {
+      setStatus('load-error');
+    }
+  }, []);
 
-  /** Change the data. Any change means it is no longer just sample data. */
-  const update = (change: (d: AppData) => AppData) =>
-    setData((d) => ({ ...change(d), isSample: false }));
+  useEffect(() => { load(); }, [load, userId]);
 
-  const resetToSample = () => setData(createSampleData());
+  /** Sends whatever is not saved yet. Runs one save at a time, in order. */
+  const flush = useCallback(() => {
+    queue.current = queue.current.then(async () => {
+      const target = latest.current;
+      if (target === synced.current || !supabase) return;
+      setStatus('saving');
+      try {
+        await saveChanges(supabase, synced.current, target);
+        synced.current = target;
+        if (latest.current === target) setStatus('saved');
+      } catch {
+        setStatus('error');
+      }
+    });
+  }, []);
 
-  return { data, update, resetToSample, status };
+  /** Change the data: the screen updates now, the database right after. */
+  const update = useCallback((change: (d: AppData) => AppData) => {
+    const next = change(latest.current);
+    latest.current = next;
+    setData(next);
+    flush();
+  }, [flush]);
+
+  return { data, update, status, retry: flush, reload: load };
 }
 
 export type StudyStore = ReturnType<typeof useStudyData>;

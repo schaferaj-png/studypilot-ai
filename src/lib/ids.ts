@@ -1,2 +1,3 @@
-// ids.ts — makes a random id like "k3j9x0qa" for each new item.
-export const newId = (): string => Math.random().toString(36).slice(2, 10);
+// ids.ts — makes a new unique id (a "UUID") for each new item,
+// in the same format the database uses.
+export const newId = (): string => crypto.randomUUID();
