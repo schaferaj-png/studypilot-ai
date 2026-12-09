@@ -29,7 +29,7 @@ export function Decks({ store, notify }: { store: StudyStore; notify: ToastApi['
             onSave={(d: Deck) => {
               update((x) => ({ ...x, decks: [...x.decks, d] }));
               setAdding(false);
-              notify(`Deck “${d.name}” created. Add some cards below.`);
+              notify(`Deck “${d.name}” created. Add cards one at a time or paste your notes.`);
               navigate(`/app/flashcards/${d.id}`);
             }} />
         </Card>

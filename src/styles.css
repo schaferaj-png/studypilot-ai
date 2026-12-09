@@ -108,6 +108,11 @@ textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius
 .quiz-next{justify-content:space-between;margin-top:16px}
 .feedback{margin:0;font-weight:700}.feedback.good{color:var(--good)}.feedback.bad{color:var(--bad)}
 .grow .small{display:block}
+.tight-chips{margin:0}
+.import-list .check>span{gap:2px}
+.import-list{max-height:420px;overflow:auto}
+.skipped{font-size:14px}.skipped summary{cursor:pointer;font-weight:600;color:var(--blue-ink)}
+.skipped ul{margin:6px 0 0;padding-left:20px;color:var(--muted)}
 .week-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
 .week-title{font-size:17px;margin-left:6px}
 .week{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:12px;align-items:start}
@@ -141,7 +146,7 @@ h3{font-size:15px;margin:0 0 4px;font-weight:700}
 .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
 .g-main{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
-.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;min-height:36px}
+.card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;min-height:36px}
 .tiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-bottom:16px}
 .tile .k{font-size:14px;color:var(--muted);font-weight:600}
 .tile .v{font-size:clamp(26px,3vw,32px);font-weight:800;line-height:1.25;white-space:nowrap}

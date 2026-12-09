@@ -8,6 +8,7 @@ import { Card, Empty, PageHeader, SubjectDot } from '../components/ui';
 import { ConfirmButton } from '../components/ConfirmButton';
 import { DeckForm } from '../components/flashcards/DeckForm';
 import { CardForm } from '../components/flashcards/CardForm';
+import { NotesImport } from '../components/flashcards/NotesImport';
 import { NotFound } from './NotFound';
 
 export function DeckEditor({ store, notify }: { store: StudyStore; notify: ToastApi['notify'] }) {
@@ -16,6 +17,7 @@ export function DeckEditor({ store, notify }: { store: StudyStore; notify: Toast
   const { data, update } = store;
   const [renaming, setRenaming] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [addMode, setAddMode] = useState<'one' | 'notes'>('one');
   const deck = data.decks.find((d) => d.id === deckId);
   if (!deck) return <NotFound inApp />;
   const subject = data.subjects.find((s) => s.id === deck.subjectId);
@@ -48,8 +50,18 @@ export function DeckEditor({ store, notify }: { store: StudyStore; notify: Toast
           </div>} />
       )}
 
-      <Card title="Add a card" className="mb">
-        <CardForm onSave={(c) => { setCards((cards) => [...cards, c]); notify('Card added'); }} />
+      <Card title="Add cards" className="mb" action={
+        <div className="chips tight-chips" role="group" aria-label="How to add">
+          <button className="chip" aria-pressed={addMode === 'one'} onClick={() => setAddMode('one')}>One at a time</button>
+          <button className="chip" aria-pressed={addMode === 'notes'} onClick={() => setAddMode('notes')}>From notes</button>
+        </div>}>
+        {addMode === 'one'
+          ? <CardForm onSave={(c) => { setCards((cards) => [...cards, c]); notify('Card added'); }} />
+          : <NotesImport existing={deck.cards} onAdd={(list) => {
+              const before = data;
+              setCards((cards) => [...cards, ...list]);
+              notify(`Added ${list.length} ${list.length === 1 ? 'card' : 'cards'} from your notes`, () => update(() => before));
+            }} />}
       </Card>
 
       <Card title={`Cards (${deck.cards.length})`}
