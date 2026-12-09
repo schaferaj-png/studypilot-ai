@@ -8,13 +8,15 @@ import { pathFor } from '../lib/pages';
 import { Sidebar, TabBar } from '../components/Navigation';
 import { useToast } from '../components/Toast';
 import { Dashboard } from './Dashboard';
-import { ComingSoon } from './ComingSoon';
 import { NotFound } from './NotFound';
 import { Welcome } from '../components/Welcome';
 import { Subjects } from './Subjects';
 import { Decks } from './Decks';
 import { DeckEditor } from './DeckEditor';
 import { StudyMode } from './StudyMode';
+import { Quizzes } from './Quizzes';
+import { QuizRun } from './QuizRun';
+import { Planner } from './Planner';
 import { SubjectDetail } from './SubjectDetail';
 
 export function AppLayout() {
@@ -52,8 +54,9 @@ export function AppLayout() {
           <Route path="flashcards" element={<Decks store={store} notify={toast.notify} />} />
           <Route path="flashcards/:deckId" element={<DeckEditor store={store} notify={toast.notify} />} />
           <Route path="flashcards/:deckId/study" element={<StudyMode store={store} />} />
-          <Route path="quizzes" element={<ComingSoon page="quizzes" store={store} />} />
-          <Route path="planner" element={<ComingSoon page="planner" store={store} />} />
+          <Route path="quizzes" element={<Quizzes store={store} notify={toast.notify} />} />
+          <Route path="quizzes/:deckId" element={<QuizRun store={store} />} />
+          <Route path="planner" element={<Planner store={store} notify={toast.notify} />} />
           <Route path="*" element={<NotFound inApp />} />
         </Routes>}
       </main>

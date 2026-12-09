@@ -95,6 +95,34 @@ textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius
 .face.back{transform:rotateY(180deg);background:var(--soft);font-weight:500;font-size:clamp(17px,2.4vw,22px)}
 .face small{position:absolute;top:14px;left:18px;font-size:13px;font-weight:600;color:var(--muted)}
 .btn.learning{color:var(--warn)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.big-score{font-size:clamp(44px,7vw,60px);font-weight:800;line-height:1.1;color:var(--blue-ink)}
+.quiz-q{font-size:clamp(19px,2.4vw,23px);line-height:1.35;margin:4px 0 18px}
+.options{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:54px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-weight:600;font-size:16px;color:inherit}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:disabled{cursor:default}
+.opt-letter{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:8px;background:var(--soft);color:var(--blue-ink);font-size:14px}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--card))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}
+.quiz-next{justify-content:space-between;margin-top:16px}
+.feedback{margin:0;font-weight:700}.feedback.good{color:var(--good)}.feedback.bad{color:var(--bad)}
+.grow .small{display:block}
+.week-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.week-title{font-size:17px;margin-left:6px}
+.week{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:12px;align-items:start}
+.day{padding:14px 16px;display:grid;gap:4px}
+.day.is-today{border-color:var(--blue);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 35%,transparent),var(--shadow)}
+.day.is-past{opacity:.85}
+.day-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.day-head h3{margin:0;font-size:15px}
+.day-empty{margin:4px 0}
+.add-here{justify-self:start}
+.item.task{flex-wrap:wrap;row-gap:0}
+.item.task .check{flex:1 1 200px}
+.task-actions{display:flex;align-items:center;gap:2px;margin-left:auto}
+.overdue-card{border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}
+.day-tag{font-size:13px;font-weight:700;color:var(--blue-ink);min-width:96px}
 .storage-note{margin:0 0 18px;padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--blue-ink);font-size:14px;font-weight:600}
 main{padding:clamp(20px,3.5vw,40px);max-width:1240px;width:100%}
 

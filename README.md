@@ -10,8 +10,8 @@ Built with React, TypeScript, Vite and Tailwind CSS. Deployed on Vercel.
 - [x] Stage C: each student's data saved privately in Supabase
 - [x] Stage D: subjects and assignments (create, edit, delete)
 - [x] Stage E: flashcard decks and study mode
-- [ ] Stage F: quizzes and scores
-- [ ] Stage G: study planner
+- [x] Stage F: quizzes and scores
+- [x] Stage G: study planner
 
 Study data is saved in Supabase. Row Level Security makes sure each student can only read and change their own rows.
 
@@ -45,7 +45,10 @@ In Supabase, under Authentication → URL Configuration, set **Site URL** to you
 - `/` landing page
 - `/signup`, `/login`, `/forgot-password`, `/reset-password` accounts
 - `/app` dashboard
-- `/app/subjects`, `/app/flashcards`, `/app/quizzes`, `/app/planner`
+- `/app/subjects`, `/app/subjects/:id`
+- `/app/flashcards`, `/app/flashcards/:id`, `/app/flashcards/:id/study`
+- `/app/quizzes`, `/app/quizzes/:deckId`
+- `/app/planner`
 
 ## Where things live
 - `src/App.tsx`: which screen shows for which address

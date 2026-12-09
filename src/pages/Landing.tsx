@@ -9,8 +9,8 @@ const FEATURES = [
   { title: 'Private student accounts', text: 'Sign up with your email. Saving your data to your account arrives in the next update.', ready: true },
   { title: 'Subjects and assignments', text: 'Give each class its own space, and add, edit and tick off its assignments.', ready: true },
   { title: 'Flashcard decks', text: 'Build your own decks and study them with flip cards that track what you know.', ready: true },
-  { title: 'Practice quizzes', text: 'Turn any deck into a multiple-choice quiz and watch your scores climb.', ready: false },
-  { title: 'Study planner', text: 'Plan study blocks day by day and tick them off as you go.', ready: false },
+  { title: 'Practice quizzes', text: 'Turn any deck into a multiple-choice quiz and watch your scores climb.', ready: true },
+  { title: 'Study planner', text: 'Plan study blocks week by week, or build a countdown plan to your next test.', ready: true },
 ];
 
 const STEPS = [
@@ -98,7 +98,7 @@ export function Landing() {
       {/* Features */}
       <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
         <h2 className="text-3xl font-extrabold tracking-tight">Everything for your classes in one place</h2>
-        <p className="mt-2 max-w-2xl text-muted">StudyPilot is growing one feature at a time. Here is what works today and what is on the way.</p>
+        <p className="mt-2 max-w-2xl text-muted">Everything a student needs to stay organised, in one clean app.</p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
             <div key={f.title} className="card">
