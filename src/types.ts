@@ -1,0 +1,76 @@
+// types.ts — the "shape" of every piece of data in StudyPilot.
+// TypeScript uses these to warn us if we ever use data the wrong way.
+
+export type Id = string;
+/** Dates are stored as plain "YYYY-MM-DD" text in your local time zone. */
+export type DateString = string;
+
+export interface Subject {
+  id: Id;
+  name: string;
+  color: string; // a hex colour like "#2f7cf6"
+  teacher: string;
+}
+
+export interface Assignment {
+  id: Id;
+  subjectId: Id;
+  title: string;
+  dueDate: DateString;
+  done: boolean;
+}
+
+export interface StudySession {
+  id: Id;
+  subjectId: Id;
+  date: DateString;
+  minutes: number;
+}
+
+export interface Flashcard {
+  id: Id;
+  front: string;
+  back: string;
+  known: boolean;
+}
+
+export interface Deck {
+  id: Id;
+  subjectId: Id;
+  name: string;
+  cards: Flashcard[];
+}
+
+export interface QuizResult {
+  id: Id;
+  subjectId: Id;
+  deckId: Id;
+  date: DateString;
+  score: number;
+  total: number;
+}
+
+/** One block of time in your study schedule. */
+export interface PlanTask {
+  id: Id;
+  subjectId: Id;
+  date: DateString;
+  title: string;
+  minutes: number;
+  done: boolean;
+}
+
+/** Everything the app saves, in one object. */
+export interface AppData {
+  version: 1;
+  isSample: boolean;
+  subjects: Subject[];
+  assignments: Assignment[];
+  sessions: StudySession[];
+  decks: Deck[];
+  quizResults: QuizResult[];
+  tasks: PlanTask[];
+}
+
+/** The pages in the app. Each one has its own address, like #dashboard. */
+export type PageId = 'dashboard' | 'subjects' | 'flashcards' | 'quizzes' | 'planner';

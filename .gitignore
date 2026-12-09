@@ -1,0 +1,8 @@
+node_modules
+dist
+
+# Secret settings (API keys). Never upload these.
+.env
+.env.*
+!.env.example
+*.local
