@@ -8,7 +8,7 @@ const FEATURES = [
   { title: 'Study dashboard', text: 'Study time, streak, upcoming assignments and quiz scores for your week at a glance, with overdue work flagged.', ready: true },
   { title: 'Private student accounts', text: 'Sign up with your email. Saving your data to your account arrives in the next update.', ready: true },
   { title: 'Subjects and assignments', text: 'Give each class its own space, and add, edit and tick off its assignments.', ready: true },
-  { title: 'Flashcard decks', text: 'Build your own decks and study them with flip cards that track what you know.', ready: false },
+  { title: 'Flashcard decks', text: 'Build your own decks and study them with flip cards that track what you know.', ready: true },
   { title: 'Practice quizzes', text: 'Turn any deck into a multiple-choice quiz and watch your scores climb.', ready: false },
   { title: 'Study planner', text: 'Plan study blocks day by day and tick them off as you go.', ready: false },
 ];

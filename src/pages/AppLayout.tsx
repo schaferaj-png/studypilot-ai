@@ -12,6 +12,9 @@ import { ComingSoon } from './ComingSoon';
 import { NotFound } from './NotFound';
 import { Welcome } from '../components/Welcome';
 import { Subjects } from './Subjects';
+import { Decks } from './Decks';
+import { DeckEditor } from './DeckEditor';
+import { StudyMode } from './StudyMode';
 import { SubjectDetail } from './SubjectDetail';
 
 export function AppLayout() {
@@ -46,7 +49,9 @@ export function AppLayout() {
           <Route index element={<Dashboard store={store} notify={toast.notify} go={go} />} />
           <Route path="subjects" element={<Subjects store={store} notify={toast.notify} />} />
           <Route path="subjects/:subjectId" element={<SubjectDetail store={store} notify={toast.notify} />} />
-          <Route path="flashcards" element={<ComingSoon page="flashcards" store={store} />} />
+          <Route path="flashcards" element={<Decks store={store} notify={toast.notify} />} />
+          <Route path="flashcards/:deckId" element={<DeckEditor store={store} notify={toast.notify} />} />
+          <Route path="flashcards/:deckId/study" element={<StudyMode store={store} />} />
           <Route path="quizzes" element={<ComingSoon page="quizzes" store={store} />} />
           <Route path="planner" element={<ComingSoon page="planner" store={store} />} />
           <Route path="*" element={<NotFound inApp />} />

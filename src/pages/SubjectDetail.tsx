@@ -106,12 +106,15 @@ export function SubjectDetail({ store, notify }: { store: StudyStore; notify: To
         {!shown.length && <Empty>{filter === 'done' ? 'Nothing finished yet.' : filter === 'open' ? 'All caught up! Add a new assignment above.' : 'No assignments yet. Add one above.'}</Empty>}
       </Card>
 
-      <Card title="Flashcard decks">
+      <Card title="Flashcard decks" action={<Link to={`/app/flashcards?subject=${subject.id}&new=1`} className="btn sm ghost">+ New deck</Link>}>
         {decks.length ? (
           <ul className="list">{decks.map((k) => (
-            <li key={k.id} className="item"><span className="grow">{k.name}<span className="meta">{k.cards.filter((c) => c.known).length} of {k.cards.length} known</span></span></li>
+            <li key={k.id} className="item">
+              <Link to={`/app/flashcards/${k.id}`} className="grow plain-link">{k.name}<span className="meta">{k.cards.filter((c) => c.known).length} of {k.cards.length} known</span></Link>
+              {k.cards.length > 0 && <Link to={`/app/flashcards/${k.id}/study`} className="btn sm">Study</Link>}
+            </li>
           ))}</ul>
-        ) : <Empty>No decks yet. Creating decks arrives in the next update.</Empty>}
+        ) : <Empty>No decks for this subject yet.</Empty>}
       </Card>
     </>
   );
