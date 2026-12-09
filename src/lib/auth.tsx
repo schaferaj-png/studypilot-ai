@@ -23,6 +23,8 @@ export interface Profile {
   displayName: string;
   weeklyGoalMinutes: number;
   onboardingDismissed: boolean;
+  /** Said "I'm interested" in Cramm Pro. Nothing is charged. */
+  proWaitlist: boolean;
 }
 
 const AuthContext = createContext<AuthState | null>(null);
@@ -62,6 +64,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     displayName: typeof meta.display_name === 'string' ? meta.display_name : '',
     weeklyGoalMinutes: typeof meta.weekly_goal_minutes === 'number' ? meta.weekly_goal_minutes : 300,
     onboardingDismissed: meta.onboarding_dismissed === true,
+    proWaitlist: meta.pro_waitlist === true,
   };
 
   const value: AuthState = {
@@ -73,6 +76,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (change.displayName !== undefined) data.display_name = change.displayName;
       if (change.weeklyGoalMinutes !== undefined) data.weekly_goal_minutes = change.weeklyGoalMinutes;
       if (change.onboardingDismissed !== undefined) data.onboarding_dismissed = change.onboardingDismissed;
+      if (change.proWaitlist !== undefined) data.pro_waitlist = change.proWaitlist;
       const { data: res, error } = await supabase.auth.updateUser({ data });
       if (error) return { error: friendly(error.message) };
       if (res.user) setSession((s) => (s ? { ...s, user: res.user } : s));

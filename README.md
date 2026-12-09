@@ -17,6 +17,8 @@ Built with React, TypeScript, Vite and Tailwind CSS. Deployed on Vercel.
 - [x] Notes to flashcards (rule-based, no AI)
 - [x] Upgrade: focus timer, weekly goal ring, settings page, getting-started checklist,
       installable on phones (home-screen app), faster loading, crash protection, link previews
+- [x] Upgrade: search everything (Ctrl+K or /), dark mode switch, Progress page (study calendar,
+      streaks, quiz trend), pricing section and Cramm Pro waitlist (no payments are taken)
 
 Study data is saved in Supabase. Row Level Security makes sure each student can only read and change their own rows.
 
@@ -59,6 +61,8 @@ In Supabase, under Authentication → URL Configuration, set **Site URL** to you
 - `/app/quizzes`, `/app/quizzes/:deckId`
 - `/app/planner`
 - `/app/focus` focus timer (`?task=<id>` starts from a planner block)
+- `/app/progress` study calendar, streaks, time per subject, quiz scores
+- `/app/pro` Free vs Pro plans and the Pro waitlist (saved as `pro_waitlist` on the account)
 - `/app/settings` name, weekly goal, password, download or delete data
 
 ## Where things live

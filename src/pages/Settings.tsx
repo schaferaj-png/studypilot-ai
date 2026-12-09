@@ -1,6 +1,6 @@
 // Settings.tsx — your name, weekly goal, password, and your data.
 import { useState, type FormEvent } from 'react';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import type { StudyStore } from '../lib/useStudyData';
 import type { ToastApi } from '../components/Toast';
 import { useAuth } from '../lib/auth';
@@ -9,6 +9,7 @@ import { emptyData } from '../lib/db';
 import { today } from '../lib/dates';
 import { Card, PageHeader } from '../components/ui';
 import { ConfirmButton } from '../components/ConfirmButton';
+import { getTheme, setTheme, type Theme } from '../lib/theme';
 
 const GOALS = [60, 120, 180, 300, 420, 600, 900];
 
@@ -20,6 +21,7 @@ export function Settings({ store, notify }: { store: StudyStore; notify: ToastAp
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
+  const [theme, setThemeState] = useState<Theme>(getTheme);
   const { data } = store;
 
   const saveProfile = async (e: FormEvent) => {
@@ -83,6 +85,24 @@ export function Settings({ store, notify }: { store: StudyStore; notify: ToastAp
             </label>
             <div><button className="btn primary" disabled={busy === 'profile'}>{busy === 'profile' ? 'Saving…' : 'Save profile'}</button></div>
           </form>
+        </Card>
+
+        <Card title="Appearance">
+          <p className="small muted">Choose light or dark, or let Cramm follow your device's setting.</p>
+          <div className="chips" role="group" aria-label="Theme">
+            {(['system', 'light', 'dark'] as Theme[]).map((t) => (
+              <button key={t} type="button" className="chip" aria-pressed={theme === t}
+                onClick={() => { setTheme(t); setThemeState(t); }}>
+                {t === 'system' ? 'Match my device' : t === 'light' ? 'Light' : 'Dark'}
+              </button>
+            ))}
+          </div>
+          <p className="small muted">Tip: press <kbd>Ctrl</kbd> + <kbd>K</kbd> (or <kbd>/</kbd>) anywhere to search everything.</p>
+        </Card>
+
+        <Card title="Cramm Pro">
+          <p className="small muted">{profile.proWaitlist ? "You're on the Pro waitlist. We'll let you know when it's ready." : 'Pro is planned with extras like smart review and shared decks. It is not for sale yet.'}</p>
+          <div><Link className="btn" to="/app/pro">{profile.proWaitlist ? 'See Pro plans' : 'See plans and join the waitlist'}</Link></div>
         </Card>
 
         <Card title="Change password">

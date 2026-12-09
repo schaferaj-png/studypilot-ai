@@ -8,6 +8,7 @@ const PATHS: Record<PageId, ReactNode> = {
   flashcards: (<><rect x="2" y="8" width="15" height="12" rx="2" /><path d="M7 4h13a2 2 0 0 1 2 2v10" /></>),
   quizzes: (<><circle cx="12" cy="12" r="9" /><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01" /></>),
   planner: (<><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></>),
+  progress: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
   focus: (<><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5M9 2h6" /></>),
 };
 
@@ -16,6 +17,14 @@ export function Icon({ name }: { name: PageId }) {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8}
       strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {PATHS[name]}
+    </svg>
+  );
+}
+
+export function SearchIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden="true" style={{ flex: 'none' }}>
+      <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
     </svg>
   );
 }

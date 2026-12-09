@@ -54,7 +54,7 @@ export function Dashboard({ store, notify, go }: { store: StudyStore; notify: To
       <StatTiles data={data} goal={profile.weeklyGoalMinutes} />
 
       <div className="grid g-main">
-        <Card title="Study minutes, last 7 days">
+        <Card title="Study minutes, last 7 days" action={<button className="btn sm ghost" onClick={() => go('progress')}>Progress →</button>}>
           <WeeklyChart data={data} />
           <h3 className="mt">Recent sessions</h3>
           <ul className="list">

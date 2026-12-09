@@ -50,6 +50,8 @@ export function StudyMode({ store }: { store: StudyStore }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (finished || !card) return;
+      if (e.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setFlipped((f) => !f); }
       else if (e.key === 'ArrowRight') move(1);
       else if (e.key === 'ArrowLeft') move(-1);

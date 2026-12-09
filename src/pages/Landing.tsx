@@ -2,6 +2,7 @@
 // It is built with Tailwind classes: each class is one small style,
 // e.g. "text-4xl" = big text, "rounded-2xl" = round corners, "md:" = only on wider screens.
 import { Link } from 'react-router';
+import { PlanCards } from '../components/pro/plans';
 import { Logo } from '../components/Icon';
 
 const FEATURES = [
@@ -66,6 +67,7 @@ export function Landing() {
           </Link>
           <nav className="flex items-center gap-1 sm:gap-3">
             <a href="#features" className="hidden rounded-lg px-3 py-2 font-semibold text-muted hover:text-ink sm:block">Features</a>
+            <a href="#pricing" className="hidden rounded-lg px-3 py-2 font-semibold text-muted hover:text-ink sm:block">Pricing</a>
             <a href="#how" className="hidden rounded-lg px-3 py-2 font-semibold text-muted hover:text-ink sm:block">How it works</a>
             <Link to="/login" className="btn ghost">Log in</Link>
             <Link to="/signup" className="btn primary">Sign up free</Link>
@@ -128,6 +130,13 @@ export function Landing() {
             ))}
           </ol>
         </div>
+      </section>
+
+      {/* Pricing */}
+      <section id="pricing" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
+        <h2 className="text-3xl font-extrabold tracking-tight">Pricing</h2>
+        <p className="mt-2 max-w-2xl text-muted">Cramm is free, and everything on this page works today. A Pro plan with extras is planned. It isn't for sale yet, so you can't be charged.</p>
+        <div className="mt-8"><PlanCards proAction={<Link to="/signup" className="btn primary">Sign up free, then join the waitlist</Link>} /></div>
       </section>
 
       {/* Call to action */}

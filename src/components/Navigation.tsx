@@ -3,7 +3,7 @@
 import { Link, NavLink } from 'react-router';
 import type { SaveStatus } from '../lib/useStudyData';
 import { PAGES } from '../lib/pages';
-import { GearIcon, Icon, Logo } from './Icon';
+import { GearIcon, Icon, Logo, SearchIcon } from './Icon';
 import { FocusPill } from './FocusPill';
 
 const STATUS_TEXT: Record<SaveStatus, string> = {
@@ -14,12 +14,16 @@ const STATUS_TEXT: Record<SaveStatus, string> = {
   'load-error': 'Could not load',
 };
 
-export function Sidebar({ status, onRetry, email, onSignOut }: {
-  status: SaveStatus; onRetry: () => void; email: string; onSignOut: () => void;
+export function Sidebar({ status, onRetry, email, onSignOut, onSearch }: {
+  status: SaveStatus; onRetry: () => void; email: string; onSignOut: () => void; onSearch: () => void;
 }) {
+  const mac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
   return (
     <aside className="side">
       <Link to="/" className="brand"><Logo /><span>Cramm</span></Link>
+      <button className="search-btn" onClick={onSearch} aria-label="Search" title="Search everything">
+        <SearchIcon /><span className="search-text">Search</span><kbd className="search-kbd">{mac ? '⌘' : 'Ctrl'} K</kbd>
+      </button>
       <nav className="side-nav" aria-label="Main">
         {PAGES.map((p) => (
           <NavLink key={p.id} to={p.path} end className="navbtn">
@@ -29,6 +33,7 @@ export function Sidebar({ status, onRetry, email, onSignOut }: {
       </nav>
       <div className="side-foot">
         <FocusPill />
+        <NavLink to="/app/pro" className="pro-link">✦ Cramm Pro <span>soon</span></NavLink>
         <span className="status" role="status">
           <span className={`dot ${status === 'saved' ? 'ok' : status === 'error' ? 'bad' : 'warn'}`} />
           {STATUS_TEXT[status]}
@@ -49,7 +54,7 @@ export function Sidebar({ status, onRetry, email, onSignOut }: {
 export function TabBar() {
   return (
     <nav className="tabbar" aria-label="Main">
-      {PAGES.map((p) => (
+      {PAGES.filter((p) => p.tab !== false).map((p) => (
         <NavLink key={p.id} to={p.path} end className="navbtn">
           <Icon name={p.id} />{p.short}
         </NavLink>
