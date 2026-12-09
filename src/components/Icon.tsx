@@ -21,7 +21,7 @@ export function Icon({ name }: { name: PageId }) {
 
 export function Logo() {
   return (
-    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style={{ flex: "none" }}>
       <rect width="32" height="32" rx="9" fill="#2f7cf6" />
       <path d="M7 16.5 25 8.5l-5.5 16-3.8-6.1z" fill="#fff" />
       <path d="m15.7 18.4 3.6-5" stroke="#2f7cf6" strokeWidth="1.6" />

@@ -6,15 +6,15 @@ import type { AppData } from '../types';
 import { createSampleData } from '../data/sampleData';
 import { loadData, saveData, type SaveStatus } from './storage';
 
-export function useStudyData() {
+export function useStudyData(userId: string) {
   // Load saved data once; if there is none yet, start with the sample data.
-  const [data, setData] = useState<AppData>(() => loadData() ?? createSampleData());
+  const [data, setData] = useState<AppData>(() => loadData(userId) ?? createSampleData());
   const [status, setStatus] = useState<SaveStatus>('saved');
 
   // Whenever the data changes, save it.
   useEffect(() => {
-    setStatus(saveData(data));
-  }, [data]);
+    setStatus(saveData(userId, data));
+  }, [userId, data]);
 
   /** Change the data. Any change means it is no longer just sample data. */
   const update = (change: (d: AppData) => AppData) =>

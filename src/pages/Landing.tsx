@@ -5,8 +5,8 @@ import { Link } from 'react-router';
 import { Logo } from '../components/Icon';
 
 const FEATURES = [
-  { title: 'Study dashboard', text: 'See your study time, streak, due dates and quiz scores for the week at a glance.', ready: true },
-  { title: 'Assignment tracking', text: 'Every upcoming assignment in one list, with overdue work flagged so nothing slips.', ready: true },
+  { title: 'Study dashboard', text: 'Study time, streak, upcoming assignments and quiz scores for your week at a glance, with overdue work flagged.', ready: true },
+  { title: 'Private student accounts', text: 'Sign up with your email. Saving your data to your account arrives in the next update.', ready: true },
   { title: 'Subjects', text: 'Give each class its own space for assignments, cards and study time.', ready: false },
   { title: 'Flashcard decks', text: 'Build your own decks and study them with flip cards that track what you know.', ready: false },
   { title: 'Practice quizzes', text: 'Turn any deck into a multiple-choice quiz and watch your scores climb.', ready: false },
@@ -67,7 +67,8 @@ export function Landing() {
           <nav className="flex items-center gap-1 sm:gap-3">
             <a href="#features" className="hidden rounded-lg px-3 py-2 font-semibold text-muted hover:text-ink sm:block">Features</a>
             <a href="#how" className="hidden rounded-lg px-3 py-2 font-semibold text-muted hover:text-ink sm:block">How it works</a>
-            <Link to="/app" className="btn primary">Open the app</Link>
+            <Link to="/login" className="btn ghost">Log in</Link>
+            <Link to="/signup" className="btn primary">Sign up free</Link>
           </nav>
         </div>
       </header>
@@ -85,10 +86,10 @@ export function Landing() {
               so you always know what to do next.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link to="/app" className="btn primary">Try it with example data</Link>
+              <Link to="/signup" className="btn primary">Create your free account</Link>
               <a href="#features" className="btn">See features</a>
             </div>
-            <p className="mt-4 text-sm text-muted">No sign-up needed yet. Your data stays in your own browser.</p>
+            <p className="mt-4 text-sm text-muted">Free to use. New accounts start with example data you can explore.</p>
           </div>
           <DashboardPreview />
         </div>
@@ -133,8 +134,8 @@ export function Landing() {
       <section className="mx-auto max-w-6xl px-5 py-16">
         <div className="rounded-3xl bg-brand px-6 py-12 text-center text-white sm:px-12">
           <h2 className="text-3xl font-extrabold tracking-tight text-balance">Ready to take control of your study week?</h2>
-          <p className="mx-auto mt-3 max-w-xl opacity-90">Open StudyPilot with example data and look around. It takes ten seconds.</p>
-          <Link to="/app" className="btn mt-6 border-white bg-white text-[#1556c4]">Open the app</Link>
+          <p className="mx-auto mt-3 max-w-xl opacity-90">Create a free account and start with example data. It takes under a minute.</p>
+          <Link to="/signup" className="btn mt-6 border-white bg-white text-[#1556c4]">Sign up free</Link>
         </div>
       </section>
 

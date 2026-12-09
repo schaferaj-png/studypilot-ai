@@ -49,6 +49,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .navbtn svg{width:20px;height:20px;flex:none}
 .side-foot{margin-top:auto;display:grid;gap:10px;justify-items:start;padding:0 8px;font-size:14px;color:var(--muted)}
 .status{display:flex;align-items:center;gap:8px}
+.account{display:grid;gap:6px;width:100%;padding-top:10px;border-top:1px solid var(--line)}
+.account .email{font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account .logout{justify-self:start}
+.storage-note{margin:0 0 18px;padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--blue-ink);font-size:14px;font-weight:600}
 main{padding:clamp(20px,3.5vw,40px);max-width:1240px;width:100%}
 
 /* ---- Text ---- */
@@ -133,7 +137,9 @@ input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px so
   .app{grid-template-columns:minmax(0,1fr)}
   .side{position:static;height:auto;flex-direction:row;align-items:center;padding:12px 16px;border-right:0;border-bottom:1px solid var(--line)}
   .brand{padding:0}
-  .side-nav,.side-foot .status,.side-foot .btn{display:none}
+  .side-nav,.side-foot .status,.side-foot>.btn,.side-foot>.badge,.account .email{display:none}
+  .account{border:0;padding:0}
+  .side-foot{display:flex;align-items:center;gap:8px}
   .side-foot{margin:0 0 0 auto;padding:0}
   main{padding-bottom:110px}
   .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:10}

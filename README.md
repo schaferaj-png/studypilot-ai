@@ -6,23 +6,41 @@ Built with React, TypeScript, Vite and Tailwind CSS. Deployed on Vercel.
 ## Stages
 - [x] Stage 1: dashboard and navigation, sample data
 - [x] Stage A: standalone website: real page addresses, Tailwind, landing page, Vercel settings
-- [ ] Stage B: student sign-up and login (Supabase)
+- [x] Stage B: student sign-up, login, logout and password reset (Supabase)
 - [ ] Stage C: each student's data saved privately in Supabase
 - [ ] Stage D: subjects and assignments (create, edit, delete)
 - [ ] Stage E: flashcard decks and study mode
 - [ ] Stage F: quizzes and scores
 - [ ] Stage G: study planner
 
-Right now data is saved in the browser with localStorage. Stage C moves it to Supabase.
+Right now study data is still saved in the browser with localStorage (separately for each account). Stage C moves it to Supabase.
+
+## Settings (Supabase keys)
+The app reads two settings. They are safe to use in a browser, but they are kept
+out of the code so each copy of the site can point at its own Supabase project.
+
+| Name | Where to find it in Supabase |
+| --- | --- |
+| `VITE_SUPABASE_URL` | Project Settings → Data API → Project URL |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Project Settings → API Keys → publishable (or "anon public") key |
+
+- **On your computer:** copy `.env.example` to `.env.local` and fill them in. `.env.local` is never uploaded to GitHub.
+- **On Vercel:** Project → Settings → Environment Variables. Add both, then redeploy.
+- Never use the `secret` / `service_role` key in this project.
+
+In Supabase, under Authentication → URL Configuration, set **Site URL** to your live address
+(e.g. `https://studypilot-ai.vercel.app`) and add `http://localhost:5173/**` and
+`https://studypilot-ai.vercel.app/**` to **Redirect URLs**, so email links come back to the site.
 
 ## Run it on your own computer
 1. Install Node.js from nodejs.org (the LTS version).
-2. Open a terminal in this folder and run `npm install` (only needed once).
+2. Open a terminal in this folder and run `npm install` (only needed once). Create `.env.local` as described above.
 3. Run `npm run dev` and open the address it prints (usually http://localhost:5173).
 4. `npm run build` checks the TypeScript and creates the finished website in `dist/`.
 
 ## Pages
 - `/` landing page
+- `/signup`, `/login`, `/forgot-password`, `/reset-password` accounts
 - `/app` dashboard
 - `/app/subjects`, `/app/flashcards`, `/app/quizzes`, `/app/planner`
 
@@ -30,6 +48,8 @@ Right now data is saved in the browser with localStorage. Stage C moves it to Su
 - `src/App.tsx`: which screen shows for which address
 - `src/pages/`: one file per screen (`Landing.tsx`, `AppLayout.tsx`, `Dashboard.tsx`, …)
 - `src/components/`: navigation, cards, dashboard pieces
+- `src/lib/auth.tsx`, `src/lib/supabase.ts`: accounts and the Supabase connection
+- `src/components/RequireAuth.tsx`: sends logged-out visitors to the login page
 - `src/lib/`: saving (`storage.ts`), the data hook (`useStudyData.ts`), page list (`pages.ts`), date helpers
 - `src/data/sampleData.ts`: example courses, assignments, cards and schedule
 - `src/types.ts`: the shape of all data

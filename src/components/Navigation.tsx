@@ -12,7 +12,9 @@ const STATUS_TEXT: Record<SaveStatus, string> = {
   error: 'Storage is full, could not save',
 };
 
-export function Sidebar({ status, isSample, onReset }: { status: SaveStatus; isSample: boolean; onReset: () => void }) {
+export function Sidebar({ status, isSample, onReset, email, onSignOut }: {
+  status: SaveStatus; isSample: boolean; onReset: () => void; email: string; onSignOut: () => void;
+}) {
   const [confirming, setConfirming] = useState(false);
   return (
     <aside className="side">
@@ -33,6 +35,10 @@ export function Sidebar({ status, isSample, onReset }: { status: SaveStatus; isS
         }} onBlur={() => setConfirming(false)}>
           {confirming ? 'Click again to confirm' : 'Reset to sample data'}
         </button>
+        <div className="account">
+          <span className="email" title={email}>{email}</span>
+          <button className="btn sm logout" onClick={onSignOut}>Log out</button>
+        </div>
       </div>
     </aside>
   );
