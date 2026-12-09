@@ -11,7 +11,7 @@ function AuthShell({ title, subtitle, children, footer }: { title: string; subti
     <div className="grid min-h-screen place-items-center bg-gradient-to-b from-soft to-page px-4 py-10">
       <div className="w-full max-w-md">
         <Link to="/" className="mb-6 flex items-center justify-center gap-2 text-lg font-extrabold">
-          <Logo /> StudyPilot <span className="text-brand">AI</span>
+          <Logo /> Cramm
         </Link>
         <div className="card !p-6 sm:!p-8">
           <h1 className="!text-2xl sm:!text-3xl">{title}</h1>
@@ -59,7 +59,7 @@ export function LoginPage() {
 
   return (
     <AuthShell title="Welcome back" subtitle="Log in to see your study dashboard."
-      footer={<>New to StudyPilot? <Link to="/signup" className="font-bold text-brand-ink">Create an account</Link></>}>
+      footer={<>New to Cramm? <Link to="/signup" className="font-bold text-brand-ink">Create an account</Link></>}>
       <form className="form" onSubmit={submit}>
         <ErrorBox text={error} />
         <label>Email<input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></label>

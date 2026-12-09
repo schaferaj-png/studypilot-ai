@@ -1,6 +1,6 @@
 {
-  "name": "StudyPilot AI",
-  "short_name": "StudyPilot",
+  "name": "Cramm",
+  "short_name": "Cramm",
   "description": "Study planner, flashcards, quizzes and a focus timer for students.",
   "start_url": "/app",
   "scope": "/",

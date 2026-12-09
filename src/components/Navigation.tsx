@@ -19,7 +19,7 @@ export function Sidebar({ status, onRetry, email, onSignOut }: {
 }) {
   return (
     <aside className="side">
-      <Link to="/" className="brand"><Logo /><span>StudyPilot <b>AI</b></span></Link>
+      <Link to="/" className="brand"><Logo /><span>Cramm</span></Link>
       <nav className="side-nav" aria-label="Main">
         {PAGES.map((p) => (
           <NavLink key={p.id} to={p.path} end className="navbtn">

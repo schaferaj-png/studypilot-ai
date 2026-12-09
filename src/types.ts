@@ -1,4 +1,4 @@
-// types.ts — the "shape" of every piece of data in StudyPilot.
+// types.ts — the "shape" of every piece of data in Cramm.
 // TypeScript uses these to warn us if we ever use data the wrong way.
 
 export type Id = string;

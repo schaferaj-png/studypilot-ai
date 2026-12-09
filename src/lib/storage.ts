@@ -1,4 +1,4 @@
-// storage.ts — reads study data that earlier versions of StudyPilot saved in
+// storage.ts — reads study data that earlier versions of the app (StudyPilot) saved in
 // this browser (localStorage), so a student can bring it into their account once.
 import type { AppData } from '../types';
 import { newId } from './ids';

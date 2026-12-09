@@ -62,7 +62,7 @@ export function Landing() {
       <header className="sticky top-0 z-10 border-b border-line bg-card/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
           <Link to="/" className="flex items-center gap-2 text-lg font-extrabold">
-            <Logo /> StudyPilot <span className="text-brand">AI</span>
+            <Logo /> Cramm
           </Link>
           <nav className="flex items-center gap-1 sm:gap-3">
             <a href="#features" className="hidden rounded-lg px-3 py-2 font-semibold text-muted hover:text-ink sm:block">Features</a>
@@ -82,7 +82,7 @@ export function Landing() {
               Your study week, planned and on track.
             </h1>
             <p className="mt-4 max-w-xl text-lg text-muted">
-              StudyPilot keeps your study time, assignments and quiz scores in one clean dashboard,
+              Cramm keeps your study time, assignments and quiz scores in one clean dashboard,
               so you always know what to do next.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -141,8 +141,8 @@ export function Landing() {
 
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-sm text-muted">
-          <span className="flex items-center gap-2 font-bold text-ink"><Logo /> StudyPilot AI</span>
-          <span>© {new Date().getFullYear()} StudyPilot AI</span>
+          <span className="flex items-center gap-2 font-bold text-ink"><Logo /> Cramm</span>
+          <span>© {new Date().getFullYear()} Cramm</span>
         </div>
       </footer>
     </div>

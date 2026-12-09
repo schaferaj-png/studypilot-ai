@@ -5,7 +5,7 @@ import { Component, type ReactNode } from 'react';
 export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
-  componentDidCatch(error: unknown) { console.error('StudyPilot crashed:', error); }
+  componentDidCatch(error: unknown) { console.error('Cramm crashed:', error); }
   render() {
     if (!this.state.failed) return this.props.children;
     return (

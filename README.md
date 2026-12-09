@@ -1,4 +1,6 @@
-# StudyPilot AI
+# Cramm
+
+(Formerly StudyPilot AI.)
 
 A study assistant website for high school and college students.
 Built with React, TypeScript, Vite and Tailwind CSS. Deployed on Vercel.
@@ -71,5 +73,5 @@ In Supabase, under Authentication → URL Configuration, set **Site URL** to you
 - `src/types.ts`: the shape of all data
 - `src/styles.css`: Tailwind plus the original app design
 - `src/lib/focus.tsx`: the focus timer (keeps running across pages and reloads, logs the session when it ends)
-- `public/manifest.webmanifest` and the icons: let phones add StudyPilot to the home screen
+- `public/manifest.webmanifest` and the icons: let phones add Cramm to the home screen
 - `vercel.json`: tells Vercel to send every address to the app, so links like /app/quizzes work

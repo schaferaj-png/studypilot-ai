@@ -100,7 +100,7 @@ export function FocusProvider({ store, userId, children }: { store: StudyStore; 
   useEffect(() => {
     if (state.phase === 'focus' || state.phase === 'break') {
       const m = Math.floor(remainingMs / 60000), s = Math.floor((remainingMs % 60000) / 1000);
-      document.title = `${m}:${String(s).padStart(2, '0')} ${state.phase === 'focus' ? 'Focus' : 'Break'} · StudyPilot`;
+      document.title = `${m}:${String(s).padStart(2, '0')} ${state.phase === 'focus' ? 'Focus' : 'Break'} · Cramm`;
     } else document.title = baseTitle.current;
   }, [remainingMs, state.phase]);
   useEffect(() => () => { document.title = baseTitle.current; }, []);

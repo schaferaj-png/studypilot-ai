@@ -10,7 +10,7 @@ export function Welcome({ store, userId, notify }: { store: StudyStore; userId: 
   const [browserData] = useState(() => loadBrowserData(userId));
 
   return (
-    <Card title="Welcome to StudyPilot!" className="mb">
+    <Card title="Welcome to Cramm!" className="mb">
       <p className="muted tight">Your account is empty. Choose how you'd like to start:</p>
       <div className="row mt-sm">
         {browserData && (
