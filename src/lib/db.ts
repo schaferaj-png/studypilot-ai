@@ -36,7 +36,7 @@ export async function loadAll(db: SupabaseClient): Promise<AppData> {
     return data as Record<string, any>[]; // eslint-disable-line @typescript-eslint/no-explicit-any
   };
   const [subjects, decks, cards, assignments, sessions, quizzes, tasks] = await Promise.all([
-    read('subjects'), read('decks'), read('flashcards', 'position'), read('assignments'),
+    read('subjects', 'name'), read('decks'), read('flashcards', 'position'), read('assignments'),
     read('study_sessions', 'date'), read('quiz_results', 'date'), read('plan_tasks'),
   ]);
   return {

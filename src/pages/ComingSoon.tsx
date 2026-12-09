@@ -5,9 +5,7 @@ import type { StudyStore } from '../lib/useStudyData';
 import { formatDate, relativeDay, today } from '../lib/dates';
 import { Card, PageHeader, SubjectDot } from '../components/ui';
 
-const PLANS: Record<Exclude<PageId, 'dashboard'>, { title: string; stage: number; intro: string; coming: string[] }> = {
-  subjects: { title: 'Subjects', stage: 2, intro: 'Each class gets its own space for assignments, flashcards and study time.',
-    coming: ['Create, rename, recolour and delete subjects', 'Add, edit and delete assignments for each subject', 'See everything for one subject on one page'] },
+const PLANS: Record<Exclude<PageId, 'dashboard' | 'subjects'>, { title: string; stage: number; intro: string; coming: string[] }> = {
   flashcards: { title: 'Flashcards', stage: 3, intro: 'Build your own decks and study them with flip cards.',
     coming: ['Create, edit and delete decks and cards', 'Study mode with flip cards and “I know it” tracking', 'Optional: Claude writes cards from your notes, clearly labelled'] },
   quizzes: { title: 'Quizzes', stage: 4, intro: 'Test yourself with multiple-choice questions made from your decks.',
@@ -16,7 +14,7 @@ const PLANS: Record<Exclude<PageId, 'dashboard'>, { title: string; stage: number
     coming: ['Add, edit, move and delete study blocks', 'Week view with time planned per day', 'Build a plan that counts down to a test date'] },
 };
 
-export function ComingSoon({ page, store }: { page: Exclude<PageId, 'dashboard'>; store: StudyStore }) {
+export function ComingSoon({ page, store }: { page: Exclude<PageId, 'dashboard' | 'subjects'>; store: StudyStore }) {
   const plan = PLANS[page];
   const { data } = store;
   const subject = (id: string | null) => data.subjects.find((s) => s.id === id);
@@ -33,10 +31,6 @@ export function ComingSoon({ page, store }: { page: Exclude<PageId, 'dashboard'>
 
         <Card title="Preview of your data">
           <ul className="list">
-            {page === 'subjects' && data.subjects.map((s) => (
-              <li key={s.id} className="item"><SubjectDot subject={s} /><span className="grow">{s.name}<span className="meta">{s.teacher}</span></span>
-                <span className="muted small">{data.assignments.filter((a) => a.subjectId === s.id && !a.done).length} open assignments</span></li>
-            ))}
             {page === 'flashcards' && data.decks.map((d) => (
               <li key={d.id} className="item"><SubjectDot subject={subject(d.subjectId)} /><span className="grow">{d.name}<span className="meta">{subject(d.subjectId)?.name}</span></span>
                 <span className="muted small">{d.cards.filter((c) => c.known).length} of {d.cards.length} known</span></li>

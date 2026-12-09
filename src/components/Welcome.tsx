@@ -3,6 +3,7 @@ import { useState } from 'react';
 import type { StudyStore } from '../lib/useStudyData';
 import { createSampleData } from '../data/sampleData';
 import { clearBrowserData, loadBrowserData } from '../lib/storage';
+import { Link } from 'react-router';
 import { Card } from './ui';
 
 export function Welcome({ store, userId, notify }: { store: StudyStore; userId: string; notify: (m: string) => void }) {
@@ -23,9 +24,10 @@ export function Welcome({ store, userId, notify }: { store: StudyStore; userId: 
           store.update(() => createSampleData());
           notify('Example data added. Change or delete anything you like.');
         }}>Load example data</button>
+        <Link to="/app/subjects" className="btn">Start from scratch</Link>
       </div>
       <p className="small muted mt-sm">Example data adds 4 sample classes with assignments, study time, flashcards and a study schedule, so you can see how everything works.
-        Adding your own subjects arrives in the next update.</p>
+        “Start from scratch” takes you to Subjects to add your own classes.</p>
     </Card>
   );
 }

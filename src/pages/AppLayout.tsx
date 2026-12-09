@@ -11,15 +11,17 @@ import { Dashboard } from './Dashboard';
 import { ComingSoon } from './ComingSoon';
 import { NotFound } from './NotFound';
 import { Welcome } from '../components/Welcome';
+import { Subjects } from './Subjects';
+import { SubjectDetail } from './SubjectDetail';
 
 export function AppLayout() {
   const { user, signOut } = useAuth();
+  const { pathname } = useLocation();
   // RequireAuth makes sure we only get here when logged in, so user is always set.
   const store = useStudyData(user!.id);
-  const empty = store.status !== 'loading' && store.status !== 'load-error' && store.data.subjects.length === 0;
+  const empty = store.status !== 'loading' && store.status !== 'load-error' && store.data.subjects.length === 0 && !pathname.startsWith('/app/subjects');
   const toast = useToast();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
   const go = (id: PageId) => navigate(pathFor(id));
 
   // Jump back to the top whenever you open a different page.
@@ -42,7 +44,8 @@ export function AppLayout() {
         {empty && <Welcome store={store} userId={user!.id} notify={toast.notify} />}
         {(store.status !== 'loading' && store.status !== 'load-error') && <Routes>
           <Route index element={<Dashboard store={store} notify={toast.notify} go={go} />} />
-          <Route path="subjects" element={<ComingSoon page="subjects" store={store} />} />
+          <Route path="subjects" element={<Subjects store={store} notify={toast.notify} />} />
+          <Route path="subjects/:subjectId" element={<SubjectDetail store={store} notify={toast.notify} />} />
           <Route path="flashcards" element={<ComingSoon page="flashcards" store={store} />} />
           <Route path="quizzes" element={<ComingSoon page="quizzes" store={store} />} />
           <Route path="planner" element={<ComingSoon page="planner" store={store} />} />

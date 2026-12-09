@@ -8,7 +8,7 @@ Built with React, TypeScript, Vite and Tailwind CSS. Deployed on Vercel.
 - [x] Stage A: standalone website: real page addresses, Tailwind, landing page, Vercel settings
 - [x] Stage B: student sign-up, login, logout and password reset (Supabase)
 - [x] Stage C: each student's data saved privately in Supabase
-- [ ] Stage D: subjects and assignments (create, edit, delete)
+- [x] Stage D: subjects and assignments (create, edit, delete)
 - [ ] Stage E: flashcard decks and study mode
 - [ ] Stage F: quizzes and scores
 - [ ] Stage G: study planner
