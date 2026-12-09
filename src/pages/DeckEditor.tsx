@@ -40,6 +40,7 @@ export function DeckEditor({ store, notify }: { store: StudyStore; notify: Toast
           subtitle={<><SubjectDot subject={subject} /> {subject?.name} · {deck.cards.length} cards · {known} known</>}
           action={<div className="row">
             {deck.cards.length > 0 && <Link to={`/app/flashcards/${deck.id}/study`} className="btn primary">Study this deck</Link>}
+            {deck.cards.length > 0 && <Link to={`/app/flashcards/${deck.id}/print`} className="btn">Print <span className="pro-badge">✦ Pro</span></Link>}
             <button className="btn" onClick={() => setRenaming(true)}>Rename</button>
             <ConfirmButton className="btn danger" onConfirm={() => {
               const before = data;

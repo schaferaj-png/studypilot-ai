@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#2f7cf6">
-<script>try{var t=localStorage.getItem("cramm:theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var r=document.documentElement,t=localStorage.getItem("cramm:theme"),a=localStorage.getItem("cramm:accent");if(t==="light"||t==="dark")r.dataset.theme=t;if(a&&/^(violet|green|rose|orange|teal)$/.test(a))r.dataset.accent=a}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cramm">
 <!-- Link previews (iMessage, Discord, social media) -->

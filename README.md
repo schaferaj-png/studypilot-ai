@@ -29,6 +29,18 @@ Optional: run `supabase/002_account_deletion.sql` too. It lets a student delete 
 from Settings (it can only ever delete the account that is logged in). Without it, the
 Delete my account button explains that it is not switched on yet.
 
+## Cramm Pro payments (Stripe)
+Pro is sold through a Stripe Payment Link. Cramm never sees card details.
+1. Run `supabase/003_subscriptions.sql` (creates the read-only `subscriptions` table).
+2. Deploy `supabase/functions/stripe-webhook/index.ts` as an Edge Function named `stripe-webhook`,
+   with JWT verification turned off. Add the secret `STRIPE_WEBHOOK_SECRET` (Stripe's `whsec_…` signing secret).
+3. In Stripe, add a webhook endpoint `https://<project>.supabase.co/functions/v1/stripe-webhook` for
+   `checkout.session.completed`, `customer.subscription.updated` and `customer.subscription.deleted`.
+4. Set `VITE_STRIPE_PAYMENT_LINK`, `VITE_STRIPE_PORTAL_URL` and `VITE_PRO_PRICE` in Vercel (public values) and redeploy.
+   Without them, the Pro page shows a waitlist instead.
+Pro features today: printable flashcards (`/app/flashcards/:id/print`) and extra accent colors.
+Stripe secret keys and the webhook secret must never go in a `VITE_` variable or in git.
+
 ## Settings (Supabase keys)
 The app reads two settings. They are safe to use in a browser, but they are kept
 out of the code so each copy of the site can point at its own Supabase project.

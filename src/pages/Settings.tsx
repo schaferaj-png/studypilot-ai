@@ -9,7 +9,8 @@ import { emptyData } from '../lib/db';
 import { today } from '../lib/dates';
 import { Card, PageHeader } from '../components/ui';
 import { ConfirmButton } from '../components/ConfirmButton';
-import { getTheme, setTheme, type Theme } from '../lib/theme';
+import { ACCENTS, getAccent, getTheme, setAccent, setTheme, type Accent, type Theme } from '../lib/theme';
+import { PAYMENTS_ON, portalUrl, usePro } from '../lib/pro';
 
 const GOALS = [60, 120, 180, 300, 420, 600, 900];
 
@@ -22,6 +23,8 @@ export function Settings({ store, notify }: { store: StudyStore; notify: ToastAp
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const [theme, setThemeState] = useState<Theme>(getTheme);
+  const [accent, setAccentState] = useState<Accent>(getAccent);
+  const { isPro } = usePro();
   const { data } = store;
 
   const saveProfile = async (e: FormEvent) => {
@@ -97,12 +100,28 @@ export function Settings({ store, notify }: { store: StudyStore; notify: ToastAp
               </button>
             ))}
           </div>
+          <p className="small muted" style={{ marginTop: 12 }}>Accent color {!isPro && <span className="pro-badge">✦ Pro</span>}</p>
+          <div className="accent-row" role="group" aria-label="Accent color">
+            {ACCENTS.map((a) => {
+              const locked = !isPro && a.id !== 'blue';
+              return (
+                <button key={a.id} type="button" className="accent" style={{ background: a.color }} aria-pressed={accent === a.id}
+                  aria-label={`${a.label}${locked ? ' (Pro)' : ''}`} title={`${a.label}${locked ? ' (Cramm Pro)' : ''}`}
+                  onClick={() => {
+                    if (locked) { notify('Extra colors are part of Cramm Pro'); navigate('/app/pro'); return; }
+                    setAccent(a.id); setAccentState(a.id);
+                  }}>{locked && <span className="lock" aria-hidden="true">🔒</span>}</button>
+              );
+            })}
+          </div>
           <p className="small muted">Tip: press <kbd>Ctrl</kbd> + <kbd>K</kbd> (or <kbd>/</kbd>) anywhere to search everything.</p>
         </Card>
 
         <Card title="Cramm Pro">
-          <p className="small muted">{profile.proWaitlist ? "You're on the Pro waitlist. We'll let you know when it's ready." : 'Pro is planned with extras like smart review and shared decks. It is not for sale yet.'}</p>
-          <div><Link className="btn" to="/app/pro">{profile.proWaitlist ? 'See Pro plans' : 'See plans and join the waitlist'}</Link></div>
+          <p className="small muted">{isPro ? "You have Cramm Pro. Thanks for supporting Cramm!"
+            : PAYMENTS_ON ? 'Print your flashcards, pick extra colors and support Cramm.'
+            : profile.proWaitlist ? "You're on the Pro waitlist. We'll let you know when it's ready." : 'Pro is planned with a few extras. It is not for sale yet.'}</p>
+          <div><Link className="btn" to="/app/pro">{isPro ? 'Manage Pro' : PAYMENTS_ON ? 'See Cramm Pro' : profile.proWaitlist ? 'See Pro plans' : 'See plans and join the waitlist'}</Link></div>
         </Card>
 
         <Card title="Change password">
@@ -132,8 +151,9 @@ export function Settings({ store, notify }: { store: StudyStore; notify: ToastAp
         </Card>
 
         <Card title="Delete account">
+          {isPro && <p className="form-error">You have Cramm Pro. Cancel your subscription first{portalUrl(user?.email) ? <> (<a href={portalUrl(user?.email)} target="_blank" rel="noreferrer">manage subscription</a>)</> : ''}, or Stripe will keep charging you.</p>}
           <p className="small muted">Permanently deletes your account and all your data. This can't be undone. Download your data first if you want to keep it.</p>
-          <ConfirmButton className="btn danger" confirmText="Click again to delete my account forever" onConfirm={deleteAccount}>
+          <ConfirmButton className="btn danger" confirmText="Click again to delete my account forever" onConfirm={() => { if (isPro) { setError('Please cancel your Cramm Pro subscription before deleting your account.'); return; } deleteAccount(); }}>
             {busy === 'account' ? 'Deleting…' : 'Delete my account'}
           </ConfirmButton>
         </Card>

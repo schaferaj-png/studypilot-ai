@@ -6,6 +6,8 @@ import type { PageId } from '../types';
 import { useStudyData } from '../lib/useStudyData';
 import { useAuth } from '../lib/auth';
 import { FocusProvider } from '../lib/focus';
+import { ProProvider, usePro } from '../lib/pro';
+import { applyAccent, getAccent } from '../lib/theme';
 import { pathFor } from '../lib/pages';
 import { Sidebar, TabBar } from '../components/Navigation';
 import { useToast } from '../components/Toast';
@@ -26,9 +28,21 @@ const Planner = lazy(() => import('./Planner').then((m) => ({ default: m.Planner
 const Focus = lazy(() => import('./Focus').then((m) => ({ default: m.Focus })));
 const Progress = lazy(() => import('./Progress').then((m) => ({ default: m.Progress })));
 const Pro = lazy(() => import('./Pro').then((m) => ({ default: m.Pro })));
+const PrintDeck = lazy(() => import('./PrintDeck').then((m) => ({ default: m.PrintDeck })));
 const Settings = lazy(() => import('./Settings').then((m) => ({ default: m.Settings })));
 
 export function AppLayout() {
+  return <ProProvider><AppFrame /></ProProvider>;
+}
+
+/** Extra accent colors are a Pro extra: fall back to blue if Pro isn't active. */
+function AccentGuard() {
+  const { isPro, loading } = usePro();
+  useEffect(() => { if (!loading) applyAccent(isPro ? getAccent() : 'blue'); }, [isPro, loading]);
+  return null;
+}
+
+function AppFrame() {
   const { user, signOut } = useAuth();
   const { pathname } = useLocation();
   // RequireAuth makes sure we only get here when logged in, so user is always set.
@@ -72,6 +86,7 @@ export function AppLayout() {
                   <Route path="subjects/:subjectId" element={<SubjectDetail store={store} notify={n} />} />
                   <Route path="flashcards" element={<Decks store={store} notify={n} />} />
                   <Route path="flashcards/:deckId" element={<DeckEditor store={store} notify={n} />} />
+                  <Route path="flashcards/:deckId/print" element={<PrintDeck store={store} />} />
                   <Route path="flashcards/:deckId/study" element={<StudyMode store={store} />} />
                   <Route path="quizzes" element={<Quizzes store={store} notify={n} />} />
                   <Route path="quizzes/:deckId" element={<QuizRun store={store} />} />
@@ -88,6 +103,7 @@ export function AppLayout() {
         </main>
         <TabBar />
         {toast.view}
+        <AccentGuard />
         {ready && <SearchPalette data={store.data} open={searchOpen} onClose={() => setSearchOpen(false)} />}
       </div>
     </FocusProvider>

@@ -5,6 +5,12 @@ import type { SaveStatus } from '../lib/useStudyData';
 import { PAGES } from '../lib/pages';
 import { GearIcon, Icon, Logo, SearchIcon } from './Icon';
 import { FocusPill } from './FocusPill';
+import { PAYMENTS_ON, usePro } from '../lib/pro';
+
+function ProLink() {
+  const { isPro } = usePro();
+  return <NavLink to="/app/pro" className="pro-link">✦ Cramm Pro <span>{isPro ? 'active' : PAYMENTS_ON ? 'upgrade' : 'soon'}</span></NavLink>;
+}
 
 const STATUS_TEXT: Record<SaveStatus, string> = {
   loading: 'Loading…',
@@ -33,7 +39,7 @@ export function Sidebar({ status, onRetry, email, onSignOut, onSearch }: {
       </nav>
       <div className="side-foot">
         <FocusPill />
-        <NavLink to="/app/pro" className="pro-link">✦ Cramm Pro <span>soon</span></NavLink>
+        <ProLink />
         <span className="status" role="status">
           <span className={`dot ${status === 'saved' ? 'ok' : status === 'error' ? 'bad' : 'warn'}`} />
           {STATUS_TEXT[status]}

@@ -3,6 +3,7 @@
 // e.g. "text-4xl" = big text, "rounded-2xl" = round corners, "md:" = only on wider screens.
 import { Link } from 'react-router';
 import { PlanCards } from '../components/pro/plans';
+import { PAYMENTS_ON } from '../lib/pro';
 import { Logo } from '../components/Icon';
 
 const FEATURES = [
@@ -135,8 +136,8 @@ export function Landing() {
       {/* Pricing */}
       <section id="pricing" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
         <h2 className="text-3xl font-extrabold tracking-tight">Pricing</h2>
-        <p className="mt-2 max-w-2xl text-muted">Cramm is free, and everything on this page works today. A Pro plan with extras is planned. It isn't for sale yet, so you can't be charged.</p>
-        <div className="mt-8"><PlanCards proAction={<Link to="/signup" className="btn primary">Sign up free, then join the waitlist</Link>} /></div>
+        <p className="mt-2 max-w-2xl text-muted">{PAYMENTS_ON ? 'Cramm is free. Cramm Pro adds a few extras on top, and you can cancel any time.' : "Cramm is free. A Pro plan with extras is on the way. It isn't for sale yet, so you can't be charged."}</p>
+        <div className="mt-8"><PlanCards proAction={<Link to="/signup" className="btn primary">{PAYMENTS_ON ? 'Sign up free, then upgrade' : 'Sign up free, then join the waitlist'}</Link>} /></div>
       </section>
 
       {/* Call to action */}
