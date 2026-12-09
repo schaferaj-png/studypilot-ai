@@ -1,5 +1,8 @@
 // Dashboard.tsx — the home screen: a summary of your study activity.
 import { useState } from 'react';
+import { Link } from 'react-router';
+import { useAuth } from '../lib/auth';
+import { GettingStarted } from '../components/dashboard/GettingStarted';
 import type { PageId } from '../types';
 import type { StudyStore } from '../lib/useStudyData';
 import type { ToastApi } from '../components/Toast';
@@ -17,15 +20,19 @@ function greeting() {
 
 export function Dashboard({ store, notify, go }: { store: StudyStore; notify: ToastApi['notify']; go: (p: PageId) => void }) {
   const { data, update } = store;
+  const { profile, updateProfile } = useAuth();
   const [logging, setLogging] = useState(false);
   const recentSessions = [...data.sessions].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
 
   return (
     <>
       <PageHeader
-        title={`${greeting()}! Here's your study week.`}
+        title={`${greeting()}${profile.displayName ? `, ${profile.displayName}` : ''}! Here's your study week.`}
         subtitle="Your activity over the last 7 days."
-        action={<button className="btn primary" onClick={() => setLogging(!logging)}>{logging ? 'Close' : '+ Log study time'}</button>}
+        action={<div className="row">
+          <button className="btn" onClick={() => setLogging(!logging)}>{logging ? 'Close' : '+ Log time'}</button>
+          <Link to="/app/focus" className="btn primary">▶ Start focus timer</Link>
+        </div>}
       />
 
       {logging && (
@@ -42,7 +49,9 @@ export function Dashboard({ store, notify, go }: { store: StudyStore; notify: To
         </Card>
       )}
 
-      <StatTiles data={data} />
+      {!profile.onboardingDismissed && <GettingStarted data={data} onDismiss={() => updateProfile({ onboardingDismissed: true })} />}
+
+      <StatTiles data={data} goal={profile.weeklyGoalMinutes} />
 
       <div className="grid g-main">
         <Card title="Study minutes, last 7 days">

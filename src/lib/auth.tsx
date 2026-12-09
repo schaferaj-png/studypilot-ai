@@ -14,6 +14,15 @@ interface AuthState {
   signOut: () => Promise<void>;
   sendPasswordReset: (email: string) => Promise<{ error?: string }>;
   updatePassword: (password: string) => Promise<{ error?: string }>;
+  profile: Profile;
+  updateProfile: (change: Partial<Profile>) => Promise<{ error?: string }>;
+}
+
+/** Small personal settings, stored on the student's account (Supabase "user metadata"). */
+export interface Profile {
+  displayName: string;
+  weeklyGoalMinutes: number;
+  onboardingDismissed: boolean;
 }
 
 const AuthContext = createContext<AuthState | null>(null);
@@ -48,8 +57,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => data.subscription.unsubscribe();
   }, []);
 
+  const meta = (session?.user?.user_metadata ?? {}) as Record<string, unknown>;
+  const profile: Profile = {
+    displayName: typeof meta.display_name === 'string' ? meta.display_name : '',
+    weeklyGoalMinutes: typeof meta.weekly_goal_minutes === 'number' ? meta.weekly_goal_minutes : 300,
+    onboardingDismissed: meta.onboarding_dismissed === true,
+  };
+
   const value: AuthState = {
     user: session?.user ?? null,
+    profile,
+    async updateProfile(change) {
+      if (!supabase) return { error: NOT_SET_UP };
+      const data: Record<string, unknown> = {};
+      if (change.displayName !== undefined) data.display_name = change.displayName;
+      if (change.weeklyGoalMinutes !== undefined) data.weekly_goal_minutes = change.weeklyGoalMinutes;
+      if (change.onboardingDismissed !== undefined) data.onboarding_dismissed = change.onboardingDismissed;
+      const { data: res, error } = await supabase.auth.updateUser({ data });
+      if (error) return { error: friendly(error.message) };
+      if (res.user) setSession((s) => (s ? { ...s, user: res.user } : s));
+      return {};
+    },
     loading,
     configured: !!supabase,
     recovering,

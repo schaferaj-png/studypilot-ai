@@ -1,12 +1,13 @@
 // StatTiles.tsx — the four summary numbers at the top of the dashboard.
 import type { AppData } from '../../types';
-import { addDays, daysBetween, formatMinutes, today } from '../../lib/dates';
+import { addDays, daysBetween, today } from '../../lib/dates';
+import { GoalRing } from './GoalRing';
 
 function minutesOn(data: AppData, date: string) {
   return data.sessions.filter((s) => s.date === date).reduce((sum, s) => sum + s.minutes, 0);
 }
 
-export function StatTiles({ data }: { data: AppData }) {
+export function StatTiles({ data, goal }: { data: AppData; goal: number }) {
   const t = today();
 
   // Minutes studied in the last 7 days (today included).
@@ -29,7 +30,6 @@ export function StatTiles({ data }: { data: AppData }) {
     : null;
 
   const tiles = [
-    { label: 'Studied this week', value: formatMinutes(weekMinutes), note: `${data.sessions.length} sessions logged in total` },
     { label: 'Day streak', value: `${streak} ${streak === 1 ? 'day' : 'days'}`, note: minutesOn(data, t) ? 'You studied today' : 'Log time today to keep it going' },
     { label: 'Due this week', value: String(open.length), note: overdue ? `${overdue} overdue` : 'Nothing overdue', warn: overdue > 0 },
     { label: 'Quiz average', value: avg === null ? '–' : `${avg}%`, note: recent.length ? `Last ${recent.length} quizzes` : 'No quizzes yet' },
@@ -37,6 +37,7 @@ export function StatTiles({ data }: { data: AppData }) {
 
   return (
     <div className="tiles">
+      <GoalRing minutes={weekMinutes} goal={goal} />
       {tiles.map((tile) => (
         <div key={tile.label} className="card tile">
           <div className="k">{tile.label}</div>

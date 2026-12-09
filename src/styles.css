@@ -226,3 +226,48 @@ input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px so
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 }
+
+/* ---- Focus timer, goal ring, getting started, settings (added in the "10x" update) ---- */
+@layer components {
+  .focus-card{display:grid;gap:18px}
+  .focus-ring{position:relative;width:min(260px,70vw);aspect-ratio:1;margin:0 auto}
+  .focus-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .ring-bg{fill:none;stroke:var(--soft);stroke-width:12}
+  .ring-fg{fill:none;stroke:var(--blue);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+  .focus-ring.break .ring-fg{stroke:var(--good)}
+  .focus-center{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:2px;text-align:center}
+  .focus-label{font-size:14px;font-weight:700;color:var(--muted);text-transform:none}
+  .focus-time{font-size:clamp(44px,9vw,58px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05}
+  .focus-sub{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);font-weight:600}
+  .big-btn{min-height:52px;font-size:17px}
+  .big-num{font-size:40px;font-weight:800;line-height:1.1}
+  .bullets.num{list-style:decimal}
+  .focus-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:var(--blue);color:#fff;font-weight:700;font-size:14px;text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .focus-pill.break{background:var(--good)}
+  .pulse{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  .goal-tile{display:flex;align-items:center;gap:14px}
+  .goal-ring{width:72px;height:72px;flex:none}
+  .goal-ring circle{transform:rotate(-90deg);transform-origin:40px 40px}
+  .goal-ring .ring-bg,.goal-ring .ring-fg{stroke-width:8}
+  .ring-text{font-size:15px;font-weight:800;fill:var(--ink)}
+  .goal-tile a{color:var(--blue-ink);font-weight:700}
+  .goal-tile>div{min-width:0}
+  @media (max-width:640px){.goal-tile{flex-direction:column;align-items:flex-start;gap:8px}.goal-ring{width:56px;height:56px}}
+  .gs-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+  .gs-list li{display:flex;align-items:center;gap:10px;font-weight:600}
+  .gs-list li.done{color:var(--muted);text-decoration:line-through}
+  .gs-list a{color:var(--blue-ink);text-decoration:none}.gs-list a:hover{text-decoration:underline}
+  .gs-check{display:grid;place-items:center;width:22px;height:22px;flex:none;border-radius:50%;border:2px solid var(--line);font-size:13px;color:#fff}
+  .gs-list li.done .gs-check{background:var(--good);border-color:var(--good)}
+  .account-actions{gap:6px}
+  .settings-link[aria-current=page]{border-color:var(--blue);color:var(--blue-ink)}
+  .sep{border:0;border-top:1px solid var(--line);margin:18px 0}
+  @media(max-width:820px){
+    .tabbar{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .tabbar .navbtn{font-size:11px}
+    .settings-text{display:none}
+    .side-foot .focus-pill{font-size:13px;padding:5px 10px}
+  }
+  @media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+}

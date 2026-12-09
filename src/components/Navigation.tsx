@@ -3,7 +3,8 @@
 import { Link, NavLink } from 'react-router';
 import type { SaveStatus } from '../lib/useStudyData';
 import { PAGES } from '../lib/pages';
-import { Icon, Logo } from './Icon';
+import { GearIcon, Icon, Logo } from './Icon';
+import { FocusPill } from './FocusPill';
 
 const STATUS_TEXT: Record<SaveStatus, string> = {
   loading: 'Loading…',
@@ -27,6 +28,7 @@ export function Sidebar({ status, onRetry, email, onSignOut }: {
         ))}
       </nav>
       <div className="side-foot">
+        <FocusPill />
         <span className="status" role="status">
           <span className={`dot ${status === 'saved' ? 'ok' : status === 'error' ? 'bad' : 'warn'}`} />
           {STATUS_TEXT[status]}
@@ -34,7 +36,10 @@ export function Sidebar({ status, onRetry, email, onSignOut }: {
         </span>
         <div className="account">
           <span className="email" title={email}>{email}</span>
-          <button className="btn sm logout" onClick={onSignOut}>Log out</button>
+          <div className="row account-actions">
+            <NavLink to="/app/settings" className="btn sm settings-link" aria-label="Settings" title="Settings"><GearIcon /><span className="settings-text">Settings</span></NavLink>
+            <button className="btn sm logout" onClick={onSignOut}>Log out</button>
+          </div>
         </div>
       </div>
     </aside>

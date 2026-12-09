@@ -1,0 +1,15 @@
+{
+  "name": "StudyPilot AI",
+  "short_name": "StudyPilot",
+  "description": "Study planner, flashcards, quizzes and a focus timer for students.",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f3f8ff",
+  "theme_color": "#2f7cf6",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -6,7 +6,7 @@ import { Logo } from '../components/Icon';
 
 const FEATURES = [
   { title: 'Study dashboard', text: 'Study time, streak, upcoming assignments and quiz scores for your week at a glance, with overdue work flagged.', ready: true },
-  { title: 'Private student accounts', text: 'Sign up with your email. Saving your data to your account arrives in the next update.', ready: true },
+  { title: 'Focus timer', text: 'Study in focused blocks with breaks. Every finished block is logged to your study time automatically.', ready: true },
   { title: 'Subjects and assignments', text: 'Give each class its own space, and add, edit and tick off its assignments.', ready: true },
   { title: 'Flashcard decks', text: 'Paste your class notes to make a deck in seconds, then study with flip cards that track what you know.', ready: true },
   { title: 'Practice quizzes', text: 'Turn any deck into a multiple-choice quiz and watch your scores climb.', ready: true },
@@ -89,7 +89,7 @@ export function Landing() {
               <Link to="/signup" className="btn primary">Create your free account</Link>
               <a href="#features" className="btn">See features</a>
             </div>
-            <p className="mt-4 text-sm text-muted">Free to use. New accounts start with example data you can explore.</p>
+            <p className="mt-4 text-sm text-muted">Free to use. Works on your phone too: add it to your home screen like an app.</p>
           </div>
           <DashboardPreview />
         </div>
@@ -98,7 +98,7 @@ export function Landing() {
       {/* Features */}
       <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
         <h2 className="text-3xl font-extrabold tracking-tight">Everything for your classes in one place</h2>
-        <p className="mt-2 max-w-2xl text-muted">Everything a student needs to stay organised, in one clean app.</p>
+        <p className="mt-2 max-w-2xl text-muted">Everything a student needs to stay organised, in one clean app. Your account and data are private to you, and you can download or delete them any time.</p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
             <div key={f.title} className="card">

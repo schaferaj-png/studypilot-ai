@@ -1,4 +1,5 @@
 // Lists.tsx — the checklists and lists shown on the dashboard.
+import { Link } from 'react-router';
 import type { AppData, Assignment, PlanTask, Subject } from '../../types';
 import { addDays, formatDate, formatMinutes, relativeDay, today } from '../../lib/dates';
 import { Empty, SubjectDot } from '../ui';
@@ -29,6 +30,7 @@ export function TodaySchedule({ data, onToggle }: { data: AppData; onToggle: (t:
                   <span className="meta"><SubjectDot subject={subject} /> {subject?.name ?? 'Deleted subject'} · {k.minutes} min{k.date < t ? ` · from ${formatDate(k.date)}` : ''}</span>
                 </span>
               </label>
+              {!k.done && <Link to={`/app/focus?task=${k.id}`} className="btn sm ghost" title="Start a focus timer for this">▶ Focus</Link>}
             </li>
           );
         })}

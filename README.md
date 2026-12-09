@@ -12,11 +12,18 @@ Built with React, TypeScript, Vite and Tailwind CSS. Deployed on Vercel.
 - [x] Stage E: flashcard decks and study mode
 - [x] Stage F: quizzes and scores
 - [x] Stage G: study planner
+- [x] Notes to flashcards (rule-based, no AI)
+- [x] Upgrade: focus timer, weekly goal ring, settings page, getting-started checklist,
+      installable on phones (home-screen app), faster loading, crash protection, link previews
 
 Study data is saved in Supabase. Row Level Security makes sure each student can only read and change their own rows.
 
 ## Database setup
 Run `supabase/001_study_data.sql` once in Supabase → SQL Editor. It creates the tables and the privacy rules, and is safe to run again.
+
+Optional: run `supabase/002_account_deletion.sql` too. It lets a student delete their own account
+from Settings (it can only ever delete the account that is logged in). Without it, the
+Delete my account button explains that it is not switched on yet.
 
 ## Settings (Supabase keys)
 The app reads two settings. They are safe to use in a browser, but they are kept
@@ -49,6 +56,8 @@ In Supabase, under Authentication → URL Configuration, set **Site URL** to you
 - `/app/flashcards`, `/app/flashcards/:id`, `/app/flashcards/:id/study`
 - `/app/quizzes`, `/app/quizzes/:deckId`
 - `/app/planner`
+- `/app/focus` focus timer (`?task=<id>` starts from a planner block)
+- `/app/settings` name, weekly goal, password, download or delete data
 
 ## Where things live
 - `src/App.tsx`: which screen shows for which address
@@ -61,4 +70,6 @@ In Supabase, under Authentication → URL Configuration, set **Site URL** to you
 - `src/data/sampleData.ts`: example courses, assignments, cards and schedule
 - `src/types.ts`: the shape of all data
 - `src/styles.css`: Tailwind plus the original app design
+- `src/lib/focus.tsx`: the focus timer (keeps running across pages and reloads, logs the session when it ends)
+- `public/manifest.webmanifest` and the icons: let phones add StudyPilot to the home screen
 - `vercel.json`: tells Vercel to send every address to the app, so links like /app/quizzes work

@@ -71,4 +71,4 @@ export interface AppData {
 }
 
 /** The pages in the app. Each one has its own address, like #dashboard. */
-export type PageId = 'dashboard' | 'subjects' | 'flashcards' | 'quizzes' | 'planner';
+export type PageId = 'dashboard' | 'subjects' | 'flashcards' | 'quizzes' | 'planner' | 'focus';
