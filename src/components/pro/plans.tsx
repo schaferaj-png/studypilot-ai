@@ -15,6 +15,7 @@ export const FREE_FEATURES = [
 /** Pro features that work today. */
 export const PRO_NOW = [
   'Everything in Free',
+  'Smart review: cards you get wrong come back sooner, cards you know come back later',
   'Print flashcards or save them as a PDF',
   '5 extra accent colors for the whole app',
   'Support Cramm and keep the free plan free',
@@ -22,7 +23,6 @@ export const PRO_NOW = [
 
 /** Ideas for later. Not built yet, so they're shown as "coming next". */
 export const PRO_NEXT = [
-  'Smart review: cards you get wrong come back sooner',
   'Share decks with classmates',
   'Sync your planner with Google Calendar',
 ];

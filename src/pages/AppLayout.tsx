@@ -29,6 +29,7 @@ const Focus = lazy(() => import('./Focus').then((m) => ({ default: m.Focus })));
 const Progress = lazy(() => import('./Progress').then((m) => ({ default: m.Progress })));
 const Pro = lazy(() => import('./Pro').then((m) => ({ default: m.Pro })));
 const PrintDeck = lazy(() => import('./PrintDeck').then((m) => ({ default: m.PrintDeck })));
+const Review = lazy(() => import('./Review').then((m) => ({ default: m.Review })));
 const Settings = lazy(() => import('./Settings').then((m) => ({ default: m.Settings })));
 
 export function AppLayout() {
@@ -93,6 +94,7 @@ function AppFrame() {
                   <Route path="planner" element={<Planner store={store} notify={n} />} />
                   <Route path="focus" element={<Focus store={store} />} />
                   <Route path="progress" element={<Progress store={store} />} />
+                  <Route path="review" element={<Review store={store} />} />
                   <Route path="pro" element={<Pro notify={n} />} />
                   <Route path="settings" element={<Settings store={store} notify={n} />} />
                   <Route path="*" element={<NotFound inApp />} />

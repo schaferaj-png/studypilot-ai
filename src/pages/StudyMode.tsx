@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import type { StudyStore } from '../lib/useStudyData';
+import { schedule } from '../lib/review';
 import { Card } from '../components/ui';
 import { NotFound } from './NotFound';
 
@@ -40,7 +41,7 @@ export function StudyMode({ store }: { store: StudyStore }) {
   const answer = (knew: boolean) => {
     if (!card || !deck) return;
     update((d) => ({ ...d, decks: d.decks.map((k) => (k.id === deck.id
-      ? { ...k, cards: k.cards.map((c) => (c.id === card.id ? { ...c, known: knew } : c)) } : k)) }));
+      ? { ...k, cards: k.cards.map((c) => (c.id === card.id ? schedule(c, knew) : c)) } : k)) }));
     setResult((r) => (knew ? { ...r, knew: r.knew + 1 } : { ...r, learning: r.learning + 1 }));
     setIndex((i) => i + 1); setFlipped(false);
   };

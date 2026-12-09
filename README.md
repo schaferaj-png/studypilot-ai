@@ -38,7 +38,17 @@ Pro is sold through a Stripe Payment Link. Cramm never sees card details.
    `checkout.session.completed`, `customer.subscription.updated` and `customer.subscription.deleted`.
 4. Set `VITE_STRIPE_PAYMENT_LINK`, `VITE_STRIPE_PORTAL_URL` and `VITE_PRO_PRICE` in Vercel (public values) and redeploy.
    Without them, the Pro page shows a waitlist instead.
-Pro features today: printable flashcards (`/app/flashcards/:id/print`) and extra accent colors.
+Pro features today: smart review (`/app/review`, spaced repetition across all decks), printable flashcards (`/app/flashcards/:id/print`) and extra accent colors.
+
+## Smart review setup
+Run `supabase/004_smart_review.sql` once. It adds `box` and `due_on` to `flashcards` so each card
+remembers when it should come back. Until it runs, the app notices the columns are missing and simply
+doesn't save the schedule (everything else keeps working).
+
+## Free tools (for search traffic)
+`/tools`, `/tools/final-grade-calculator` and `/tools/gpa-calculator` work without an account and end
+with a sign-up box. `public/sitemap.xml` and `public/robots.txt` list them for search engines. If the
+live address isn't `https://cramm-study.vercel.app`, change it in both files.
 Stripe secret keys and the webhook secret must never go in a `VITE_` variable or in git.
 
 ## Settings (Supabase keys)
@@ -74,6 +84,8 @@ In Supabase, under Authentication → URL Configuration, set **Site URL** to you
 - `/app/planner`
 - `/app/focus` focus timer (`?task=<id>` starts from a planner block)
 - `/app/progress` study calendar, streaks, time per subject, quiz scores
+- `/tools`, `/tools/final-grade-calculator`, `/tools/gpa-calculator` free public calculators
+- `/app/review` smart review of due cards (Pro)
 - `/app/pro` Free vs Pro plans and the Pro waitlist (saved as `pro_waitlist` on the account)
 - `/app/settings` name, weekly goal, password, download or delete data
 

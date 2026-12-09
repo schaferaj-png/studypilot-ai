@@ -12,6 +12,10 @@ import type { AppData } from '../types';
 
 type Row = Record<string, unknown> & { id: string };
 
+/** True once supabase/004_smart_review.sql has added the box and due_on columns.
+ *  Until then those two fields are simply not sent, so saving keeps working. */
+let reviewColumns = false;
+
 /** How each kind of data maps to a table. Parents come before children. */
 interface TableMap {
   table: string;
@@ -23,7 +27,7 @@ const TABLES: TableMap[] = [
   { table: 'decks', toRows: (d) => d.decks.map((k) => ({ id: k.id, subject_id: k.subjectId, name: k.name })) },
   { table: 'assignments', toRows: (d) => d.assignments.map((a) => ({ id: a.id, subject_id: a.subjectId, title: a.title, due_date: a.dueDate, done: a.done })) },
   { table: 'study_sessions', toRows: (d) => d.sessions.map((s) => ({ id: s.id, subject_id: s.subjectId, date: s.date, minutes: s.minutes })) },
-  { table: 'flashcards', toRows: (d) => d.decks.flatMap((k) => k.cards.map((c, i) => ({ id: c.id, deck_id: k.id, front: c.front, back: c.back, known: c.known, position: i }))) },
+  { table: 'flashcards', toRows: (d) => d.decks.flatMap((k) => k.cards.map((c, i) => ({ id: c.id, deck_id: k.id, front: c.front, back: c.back, known: c.known, position: i, ...(reviewColumns ? { box: c.box ?? 0, due_on: c.dueOn ?? null } : {}) }))) },
   { table: 'quiz_results', toRows: (d) => d.quizResults.map((q) => ({ id: q.id, subject_id: q.subjectId, deck_id: q.deckId, date: q.date, score: q.score, total: q.total })) },
   { table: 'plan_tasks', toRows: (d) => d.tasks.map((k) => ({ id: k.id, subject_id: k.subjectId, date: k.date, title: k.title, minutes: k.minutes, done: k.done })) },
 ];
@@ -39,11 +43,13 @@ export async function loadAll(db: SupabaseClient): Promise<AppData> {
     read('subjects', 'name'), read('decks'), read('flashcards', 'position'), read('assignments'),
     read('study_sessions', 'date'), read('quiz_results', 'date'), read('plan_tasks'),
   ]);
+  const probe = await db.from('flashcards').select('box,due_on').limit(1);
+  reviewColumns = !probe.error;
   return {
     subjects: subjects.map((r) => ({ id: r.id, name: r.name, color: r.color, teacher: r.teacher })),
     decks: decks.map((r) => ({
       id: r.id, subjectId: r.subject_id, name: r.name,
-      cards: cards.filter((c) => c.deck_id === r.id).map((c) => ({ id: c.id, front: c.front, back: c.back, known: c.known })),
+      cards: cards.filter((c) => c.deck_id === r.id).map((c) => ({ id: c.id, front: c.front, back: c.back, known: c.known, box: c.box ?? 0, dueOn: c.due_on ?? null })),
     })),
     assignments: assignments.map((r) => ({ id: r.id, subjectId: r.subject_id, title: r.title, dueDate: r.due_date, done: r.done })),
     sessions: sessions.map((r) => ({ id: r.id, subjectId: r.subject_id, date: r.date, minutes: r.minutes })),

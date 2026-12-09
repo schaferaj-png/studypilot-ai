@@ -7,6 +7,7 @@ import type { PageId } from '../types';
 import type { StudyStore } from '../lib/useStudyData';
 import type { ToastApi } from '../components/Toast';
 import { formatDate } from '../lib/dates';
+import { dueCards } from '../lib/review';
 import { Card, PageHeader, SubjectDot } from '../components/ui';
 import { StatTiles } from '../components/dashboard/StatTiles';
 import { WeeklyChart } from '../components/dashboard/WeeklyChart';
@@ -50,6 +51,13 @@ export function Dashboard({ store, notify, go }: { store: StudyStore; notify: To
       )}
 
       {!profile.onboardingDismissed && <GettingStarted data={data} onDismiss={() => updateProfile({ onboardingDismissed: true })} />}
+
+      {(() => {
+        const n = dueCards(data).length;
+        return n > 0 && (
+          <p className="storage-note">🧠 <b>{n}</b> flashcard{n === 1 ? ' is' : 's are'} due for review today. <Link to="/app/review" className="btn sm">Review now</Link></p>
+        );
+      })()}
 
       <StatTiles data={data} goal={profile.weeklyGoalMinutes} />
 

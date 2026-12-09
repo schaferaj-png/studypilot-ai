@@ -7,6 +7,7 @@ import type { ToastApi } from '../components/Toast';
 import { Card, PageHeader, SubjectDot } from '../components/ui';
 import { ConfirmButton } from '../components/ConfirmButton';
 import { DeckForm } from '../components/flashcards/DeckForm';
+import { dueCards } from '../lib/review';
 
 export function Decks({ store, notify }: { store: StudyStore; notify: ToastApi['notify'] }) {
   const { data, update } = store;
@@ -20,7 +21,10 @@ export function Decks({ store, notify }: { store: StudyStore; notify: ToastApi['
   return (
     <>
       <PageHeader title="Flashcards" subtitle="Make your own decks and study them with flip cards."
-        action={!adding && <button className="btn primary" onClick={() => setAdding(true)}>+ New deck</button>} />
+        action={!adding && <div className="row">
+          {data.decks.some((d) => d.cards.length) && <Link to="/app/review" className="btn">✦ Smart review ({dueCards(data).length} due)</Link>}
+          <button className="btn primary" onClick={() => setAdding(true)}>+ New deck</button>
+        </div>} />
 
       {adding && (
         <Card title="New deck" className="mb">

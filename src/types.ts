@@ -32,6 +32,10 @@ export interface Flashcard {
   front: string;
   back: string;
   known: boolean;
+  /** Smart review: 0 = new or forgotten, higher = remembered more times in a row. */
+  box?: number;
+  /** Smart review: the day this card should come back. Empty = due now. */
+  dueOn?: DateString | null;
 }
 
 export interface Deck {

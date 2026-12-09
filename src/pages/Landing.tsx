@@ -10,7 +10,7 @@ const FEATURES = [
   { title: 'Study dashboard', text: 'Study time, streak, upcoming assignments and quiz scores for your week at a glance, with overdue work flagged.', ready: true },
   { title: 'Focus timer', text: 'Study in focused blocks with breaks. Every finished block is logged to your study time automatically.', ready: true },
   { title: 'Subjects and assignments', text: 'Give each class its own space, and add, edit and tick off its assignments.', ready: true },
-  { title: 'Flashcard decks', text: 'Paste your class notes to make a deck in seconds, then study with flip cards that track what you know.', ready: true },
+  { title: 'Flashcard decks', text: 'Paste your class notes to make a deck in seconds, then study with flip cards that track what you know. Pro adds smart review, which brings back each card right before you\'d forget it.', ready: true },
   { title: 'Practice quizzes', text: 'Turn any deck into a multiple-choice quiz and watch your scores climb.', ready: true },
   { title: 'Study planner', text: 'Plan study blocks week by week, or build a countdown plan to your next test.', ready: true },
 ];
@@ -69,7 +69,7 @@ export function Landing() {
           <nav className="flex items-center gap-1 sm:gap-3">
             <a href="#features" className="hidden rounded-lg px-3 py-2 font-semibold text-muted hover:text-ink sm:block">Features</a>
             <a href="#pricing" className="hidden rounded-lg px-3 py-2 font-semibold text-muted hover:text-ink sm:block">Pricing</a>
-            <a href="#how" className="hidden rounded-lg px-3 py-2 font-semibold text-muted hover:text-ink sm:block">How it works</a>
+            <Link to="/tools" className="hidden rounded-lg px-3 py-2 font-semibold text-muted hover:text-ink sm:block">Free tools</Link>
             <Link to="/login" className="btn ghost">Log in</Link>
             <Link to="/signup" className="btn primary">Sign up free</Link>
           </nav>
@@ -152,7 +152,11 @@ export function Landing() {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-sm text-muted">
           <span className="flex items-center gap-2 font-bold text-ink"><Logo /> Cramm</span>
-          <span>© {new Date().getFullYear()} Cramm</span>
+          <span className="flex flex-wrap gap-4">
+            <Link to="/tools/final-grade-calculator">Final grade calculator</Link>
+            <Link to="/tools/gpa-calculator">GPA calculator</Link>
+            <span>© {new Date().getFullYear()} Cramm</span>
+          </span>
         </div>
       </footer>
     </div>
