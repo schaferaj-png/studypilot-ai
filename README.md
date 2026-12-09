@@ -41,8 +41,8 @@ out of the code so each copy of the site can point at its own Supabase project.
 - Never use the `secret` / `service_role` key in this project.
 
 In Supabase, under Authentication → URL Configuration, set **Site URL** to your live address
-(e.g. `https://studypilot-ai.vercel.app`) and add `http://localhost:5173/**` and
-`https://studypilot-ai.vercel.app/**` to **Redirect URLs**, so email links come back to the site.
+(e.g. `https://cramm-study.vercel.app`) and add `http://localhost:5173/**` and
+`https://cramm-study.vercel.app/**` to **Redirect URLs**, so email links come back to the site.
 
 ## Run it on your own computer
 1. Install Node.js from nodejs.org (the LTS version).
